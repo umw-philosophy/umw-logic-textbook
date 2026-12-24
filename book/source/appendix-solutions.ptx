@@ -343,6 +343,51 @@
     <p>The Chapter 1 reconstruction identified the structure of the argument but did not say <em>how</em> the support worked at each step. Chapter 2's tools added three things: explicit dependent/independent labels showing which premises rely on which others; an implicit premise that makes the move to the conclusion licensed rather than left for the reader to supply silently; and a finer reading of what each sentence in the original passage is doing — premise, sub-conclusion, or rhetorical addition. The reconstruction is the same in outline but more rigorous about the relations between the parts.</p>
   </section>
 
+  <section xml:id="sol-ch3-practice-1-two-questions">
+    <title>Chapter 3, Section 3.1 Practice Problems: The Two Questions</title>
+    <p><term>1.</term> Yes to both. If all whales are mammals and all mammals breathe air, then whales have to breathe air. And both premises are true.</p>
+    <p><term>3.</term> The premises are true, but they don't support the conclusion. Where Richmond and Virginia are tells us nothing about which river Fredericksburg is on. The conclusion happens to be true, but that doesn't help the argument.</p>
+    <p><term>5.</term> Yes to both. If every president has been at least thirty-five, and Lincoln was a president, then he was at least thirty-five. Both premises are true (the Constitution sets the minimum age).</p>
+    <p><term>7.</term> The first question. Your friend grants that the premises are true and doubts that they support the conclusion. Giving more evidence for the premises won't help. You need to show how the premises lead to the conclusion, maybe by stating an implicit premise you left out.</p>
+    <p><term>9.</term> No. Bad arguments can have true conclusions. For example: <q>Snow is white. So two plus two equals four.</q> The conclusion is true, but the premise gives us no reason to believe it. To know whether an argument is good, you have to ask about the support and about the premises.</p>
+  </section>
+
+  <section xml:id="sol-ch3-practice-2-validity-soundness">
+    <title>Chapter 3, Section 3.2 Practice Problems: Validity and Soundness</title>
+    <p><term>1.</term> <em>Valid and sound.</em> If the premises are true, the conclusion has to be true, and both premises are true.</p>
+    <p><term>3.</term> <em>Valid and sound.</em> The structure is if P then Q; P; therefore Q. Both premises are true. Lincoln was president, and he did live in the White House.</p>
+    <p><term>5.</term> <em>Valid but unsound.</em> If the premises were true, all roses would have to be plants. Both premises are false, so the argument is unsound. Notice that the conclusion is true anyway. A valid argument with false premises can still land on a true conclusion.</p>
+    <p><term>7.</term> <em>True.</em> Validity only says that <em>if</em> the premises are true, the conclusion is too. When a premise is false, the conclusion can be false. The moon-and-cheese argument in this section is an example.</p>
+    <p><term>9.</term> <em>False.</em> The truth of the sentences doesn't show that the premises force the conclusion. For example: <q>Some animals are dogs. Some animals are pets. So some dogs are pets.</q> Every sentence is true, but the premises would still be true if no dog were a pet.</p>
+  </section>
+
+  <section xml:id="sol-ch3-practice-3-some-valid-forms">
+    <title>Chapter 3, Section 3.3 Practice Problems: Some Valid Forms</title>
+    <p><term>1.</term> <em>Modus ponens.</em> P is <q>it is Monday</q> and Q is <q>the gallery is closed.</q> The <em>if</em> comes in the middle of the first sentence, but <q>it is Monday</q> is still the antecedent.</p>
+    <p><term>3.</term> <em>Modus tollens.</em> P is <q>the river floods</q> and Q is <q>the trail closes.</q> The second premise denies Q, and the conclusion denies P.</p>
+    <p><term>5.</term> <em>Modus tollens.</em> P is <q>she has read the report</q> and Q is <q>she supports the bill.</q> The denial of Q comes first in the passage, but the order of the premises makes no difference to the form.</p>
+    <p><term>7.</term> <em>Modus ponens.</em> P is <q>wages don't rise</q> and Q is <q>workers will leave.</q> The second premise has a <em>not</em> in it, but it doesn't deny the antecedent. It affirms it, because the antecedent is itself a negative sentence.</p>
+    <p><term>9.</term> What follows is <q>If the vote is postponed, the grant runs out.</q> You can't conclude that the grant will run out. The conclusion of a hypothetical syllogism is a conditional, and nothing here says that the vote is postponed.</p>
+  </section>
+
+  <section xml:id="sol-ch3-practice-4-invalid-forms-counterexamples">
+    <title>Chapter 3, Section 3.4 Practice Problems: Valid or Invalid?</title>
+    <p><term>1.</term> <em>Affirming the consequent. Invalid.</em> The second premise affirms the consequent. The gate could be open because somebody forgot to close it, with the dog asleep in the kitchen.</p>
+    <p><term>3.</term> <em>Denying the antecedent. Invalid.</em> Being a UMW student is one way to have a student ID, not the only way. Jordan could be a student somewhere else.</p>
+    <p><term>5.</term> <em>Modus tollens. Valid.</em> Remember that valid isn't the same as sound. You might doubt the first premise, since a careful liar can keep a story straight.</p>
+    <p><term>7.</term> <em>Denying the antecedent. Invalid.</em> The conclusion comes first. The conditional is <q>if you have a 4.0, you get the scholarship,</q> and the other premise denies its antecedent. The conditional doesn't say that a 4.0 is required, so you might still get it.</p>
+    <p><term>9.</term> One counterexample: If Rover is a dog, then Rover is a mammal. If Rover is a cat, then Rover is a mammal. So, if Rover is a dog, then Rover is a cat. The premises are true, and the conclusion is false when Rover is a dog. This looks a little like hypothetical syllogism, but the conditionals don't chain. They just end in the same place.</p>
+  </section>
+
+  <section xml:id="sol-ch3-practice-5-strength-cogency">
+    <title>Chapter 3, Section 3.5 Practice Problems: Strength and Cogency</title>
+    <p><term>1.</term> <em>Strong and cogent.</em> The number of cases is huge, there are no exceptions, and the premises are true.</p>
+    <p><term>3.</term> <em>Strong but not cogent.</em> If most mammals laid eggs, that would be good reason to expect a given mammal to lay them. But the first premise is false. The conclusion happens to be true, and that doesn't rescue the argument.</p>
+    <p><term>5.</term> You should give up the conclusion, because penguins can't fly. But you didn't reason badly. The conclusion was well supported by what you knew then, and new information changed what the evidence supports. That can't happen to a sound deductive argument.</p>
+    <p><term>7.</term> Strongest to weakest: (b), (c), (a). In (b), six flats in one place on one morning are hard to explain by chance. In (c), one flat on Route 3 gives a little support, but tires go flat for lots of reasons. In (a) there are two flats, but nothing connects them to Route 3 at all. The number of cases matters, and so does whether they bear on the conclusion.</p>
+    <p><term>9.</term> <em>True.</em> Strength comes in degrees, because premises can make a conclusion more or less probable. Validity doesn't. Either the premises guarantee the conclusion or they don't.</p>
+  </section>
+
   <section xml:id="sol-ch3-exercise-set-1-identifying-valid-forms">
     <title>Chapter 3, Exercise Set 1: Identifying Valid Forms</title>
     <p><term>1.</term> <em>Modus ponens.</em> The first premise has the form <q>If P, then Q</q>; the second premise affirms P; the conclusion affirms Q.</p>

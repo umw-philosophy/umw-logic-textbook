@@ -40,13 +40,12 @@
     </p>
     <p>
       This chapter introduces the vocabulary we need to ask that
-      question precisely. We will not yet have the formal machinery
-      that lets us answer it for arbitrary arguments — that work
-      begins in the next chapter and continues through the rest of
-      the book. What we build here is the conceptual frame: what is
-      being asked when we ask whether an argument is good, what
-      counts as a good answer, and how the question splits along the
-      deductive/inductive divide we first met in
+      question precisely. We won't yet have the formal tools for
+      answering it about any argument that comes along. That work begins
+      in Part II and continues through the rest of the book. Here we get
+      clear on what is being asked when we ask whether an argument is
+      good, what counts as a good answer, and how the question splits
+      along the deductive/inductive divide we first met in
       <xref ref="sec-language"/>.
     </p>
   </introduction>
@@ -56,9 +55,8 @@
 
     <introduction>
       <p>
-        When you ask whether an argument is good, you are really
-        asking two distinct questions, and they are independent of
-        each other.
+        When you ask whether an argument is good, you are really asking
+        two questions, and they are independent of each other.
       </p>
     </introduction>
 
@@ -75,11 +73,11 @@
       </p>
       <p>
         Both questions matter. An argument that fails on the first
-        question is broken structurally — even if every sentence in
-        it happened to be true, the conclusion would not follow from
-        the premises. An argument that fails on the second question
-        may have perfectly good structure, but the case it makes
-        rests on something false.
+        question is broken structurally. Even if every sentence in it
+        happened to be true, the conclusion would not follow from the
+        premises. An argument that fails on the second question may have
+        perfectly good structure, but the case it makes rests on
+        something false.
       </p>
     </paragraphs>
 
@@ -95,26 +93,138 @@
         argument.
       </p>
       <p>
-        Logic begins with the first question — the structural one.
-        The technical machinery of categorical logic, sentential
-        logic, and natural deduction (the work of Parts II and III
-        of this book) is, fundamentally, machinery for answering
-        whether premises support conclusions. The second question is
-        not abandoned: premises matter, and a beautiful structural
-        argument from false premises is not a good argument. But the
-        second question is mostly about the world, not about logic,
-        and the logical work for the inductive case lives in
-        statistical reasoning (Part IV) where the relationship
-        between evidence and claims is what is at stake.
+        Logic begins with the first question, the structural one.
+        Categorical logic, sentential logic, and natural deduction
+        (Parts II and III of this book) are basically methods for
+        answering whether premises support conclusions. We don't abandon
+        the second question. Premises matter, and a beautifully
+        structured argument from false premises is not a good argument.
+        But the second question is mostly about the world, and logic
+        can't answer it for you. For inductive arguments, the first
+        question gets taken up in Part IV, where we look at how evidence
+        supports a claim.
       </p>
       <p>
-        Before we can do any of that work, though, we need names for
-        the two situations: where the structure is good, and where
-        the structure is good and the premises are also true. The
-        names depend on whether the argument is deductive or
-        inductive. We take the deductive case first.
+        Before we can do any of that, though, we need names for two
+        situations: where the structure is good, and where the structure
+        is good and the premises are also true. The names depend on
+        whether the argument is deductive or inductive. We take the
+        deductive case first.
       </p>
     </paragraphs>
+
+    <exercises xml:id="practice-two-questions">
+      <title>Practice Problems: The Two Questions</title>
+      <exercisegroup xml:id="exgroup-practice-two-questions-1">
+        <title>Evaluating arguments</title>
+        <introduction>
+          <p>
+            For each argument, answer the two questions separately. Do
+            the premises support the conclusion? Are the premises true?
+            Explain each answer in a sentence or two. You don't need any
+            technical vocabulary yet.
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-two-questions-01">
+          <statement>
+            <p>
+              All whales are mammals. All mammals breathe air. So all
+              whales breathe air.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-two-questions-02">
+          <statement>
+            <p>
+              All birds can fly. Penguins are birds. So penguins can
+              fly.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-two-questions-03">
+          <statement>
+            <p>
+              Richmond is in Virginia. Virginia is south of
+              Pennsylvania. So Fredericksburg is on the Rappahannock
+              River.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-two-questions-04">
+          <statement>
+            <p>
+              All planets are stars. All moons are stars. So all planets
+              are moons.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-two-questions-05">
+          <statement>
+            <p>
+              Every U.S. president has been at least thirty-five years
+              old while in office. Abraham Lincoln was a U.S. president.
+              So Lincoln was at least thirty-five years old while in
+              office.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-two-questions-06">
+          <statement>
+            <p>
+              Most people who text while driving don't crash on any
+              given trip. So texting while driving is safe.
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+      <exercisegroup xml:id="exgroup-practice-two-questions-2">
+        <title>Short answers</title>
+        <introduction>
+          <p>
+            Now answer the following.
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-two-questions-07">
+          <statement>
+            <p>
+              A friend tells you, <q>I agree with every one of your
+              premises, but I still don't think your conclusion
+              follows.</q> Which of the two questions is your friend
+              raising? What would you need to show in order to answer?
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-two-questions-08">
+          <statement>
+            <p>
+              A friend tells you, <q>Sure, if all of that were true,
+              you'd be right.</q> Which of the two questions is your
+              friend raising? What would you need to show in order to
+              answer?
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-two-questions-09">
+          <statement>
+            <p>
+              You find out that an argument's conclusion is true. Does
+              that tell you whether the argument is good? Explain, using
+              an example.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-two-questions-10">
+          <statement>
+            <p>
+              Pick a claim you believe. Write two short arguments for
+              it, one in which the premises support the claim and one in
+              which they don't. Keep all the premises true if you can.
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+    </exercises>
+
   </section>
 
   <section xml:id="sec-validity-soundness">
@@ -143,12 +253,11 @@
     <paragraphs xml:id="paragraphs-validity-is-structural">
       <title>Validity is a structural property</title>
       <p>
-        Validity depends on the form of the argument, not on whether
-        the premises or conclusion happen to be true. An argument can
-        be valid even if its premises are false. It can be valid even
-        if its conclusion is false. What makes it valid is that the
-        structure makes the conclusion forced <em>given</em> the
-        premises.
+        Validity depends on the form of the argument, not on whether the
+        premises or conclusion happen to be true. An argument can be
+        valid even if its premises are false. It can be valid even if
+        its conclusion is false. What makes it valid is that the
+        structure forces the conclusion <em>given</em> the premises.
       </p>
       <example xml:id="ex-valid-elections">
         <title>A valid argument with arguably true premises</title>
@@ -160,11 +269,11 @@
       </example>
       <p>
         This argument is valid. The structure is: if P then Q; P;
-        therefore Q. If you accept both premises, you cannot deny
-        the conclusion without contradicting yourself. Whether
-        either premise is <em>actually</em> true in any particular
-        country is a separate question, and a serious one. The
-        validity of the argument does not turn on the answer.
+        therefore Q. If you accept both premises, you cannot deny the
+        conclusion without contradicting yourself. Whether either
+        premise is <em>actually</em> true in any particular country is a
+        separate question, and a serious one. The validity of the
+        argument does not depend on the answer.
       </p>
       <example xml:id="ex-valid-moon-cheese">
         <title>A valid argument with obviously false premises</title>
@@ -176,10 +285,10 @@
       </example>
       <p>
         Both premises are clearly false. The argument is still valid.
-        The structure is the same as the previous example: if P then
-        Q; P; therefore Q. If both premises were true, the conclusion
-        would have to be true. Validity does not care about reality;
-        it cares about the relation between premises and conclusion.
+        The structure is the same as the previous example: if P then Q;
+        P; therefore Q. If both premises were true, the conclusion would
+        have to be true. Validity doesn't care about reality. It cares
+        about the relation between premises and conclusion.
       </p>
     </paragraphs>
 
@@ -195,25 +304,126 @@
     <paragraphs xml:id="paragraphs-soundness-discussion">
       <title>Soundness combines structure and substance</title>
       <p>
-        A sound argument has a true conclusion, because validity
-        forces it. So a sound argument is the gold standard:
-        structurally good, substantively grounded, conclusion
-        guaranteed.
+        A sound argument has a true conclusion, because validity forces
+        it. So a sound argument is the gold standard: the structure is
+        good, the premises are true, and the conclusion is guaranteed.
       </p>
       <p>
-        Sound arguments are rarer than they sound. Most real-world
-        deductive arguments are valid in form but rest on premises
-        whose truth is contestable. That doesn't make the arguments
-        useless. Knowing an argument is valid tells you where to
-        push back: if you cannot accept the conclusion, you must
-        reject at least one premise. Validity hands you the leverage
-        point. If a friend offers you a valid argument for a
-        conclusion you find unpalatable, your honest options are to
-        accept the conclusion, identify a premise you can deny, or
-        admit you have not yet decided. <q>I just don't like it</q>
-        is not on the list.
+        Sound arguments are rarer than you might think. Most real-world
+        deductive arguments are valid in form but rest on premises whose
+        truth is contestable. That doesn't make the arguments useless.
+        Knowing an argument is valid tells you where to push back: if
+        you cannot accept the conclusion, you must reject at least one
+        premise. So, if a friend offers you a valid argument for a
+        conclusion you don't like, you have three options. You can
+        accept the conclusion, identify a premise you can deny, or admit
+        you haven't decided yet. <q>I just don't like it</q> is not on
+        the list.
       </p>
     </paragraphs>
+
+    <exercises xml:id="practice-validity-soundness">
+      <title>Practice Problems: Validity and Soundness</title>
+      <exercisegroup xml:id="exgroup-practice-validity-soundness-1">
+        <title>Sorting arguments</title>
+        <introduction>
+          <p>
+            For each argument, decide whether it is valid and sound,
+            valid but unsound, or invalid. Use the definitions: could
+            the premises all be true while the conclusion is false?
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-validity-soundness-01">
+          <statement>
+            <p>
+              All squares are rectangles. All rectangles have four
+              sides. So all squares have four sides.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-validity-soundness-02">
+          <statement>
+            <p>
+              All mammals lay eggs. All cats are mammals. So all cats
+              lay eggs.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-validity-soundness-03">
+          <statement>
+            <p>
+              If Abraham Lincoln was president, then he lived in the
+              White House. Lincoln was president. So Lincoln lived in
+              the White House.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-validity-soundness-04">
+          <statement>
+            <p>
+              All snakes are reptiles. All lizards are reptiles. So all
+              snakes are lizards.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-validity-soundness-05">
+          <statement>
+            <p>
+              All roses are animals. All animals are plants. So all
+              roses are plants.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-validity-soundness-06">
+          <statement>
+            <p>
+              Some Virginians are farmers. Some farmers are musicians.
+              So some Virginians are musicians.
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+      <exercisegroup xml:id="exgroup-practice-validity-soundness-2">
+        <title>True or false</title>
+        <introduction>
+          <p>
+            Say whether each statement is true or false, and explain
+            your answer.
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-validity-soundness-07">
+          <statement>
+            <p>
+              A valid argument can have a false conclusion.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-validity-soundness-08">
+          <statement>
+            <p>
+              A sound argument can have a false conclusion.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-validity-soundness-09">
+          <statement>
+            <p>
+              If an argument's premises and conclusion are all true,
+              then the argument is valid.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-validity-soundness-10">
+          <statement>
+            <p>
+              If an argument is valid and its conclusion is false, then
+              at least one of its premises is false.
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+    </exercises>
+
   </section>
 
   <section xml:id="sec-some-valid-forms">
@@ -246,13 +456,13 @@
         </statement>
       </example>
       <p>
-        <term>Modus ponens</term> — Latin, roughly <q>the way that
-        affirms</q> — is the most basic conditional inference. From a
-        conditional and the affirmation of its antecedent, we
-        conclude the affirmation of its consequent. We met this form
-        already in <xref ref="sec-premises-conclusions"/> when we
-        looked at the modus-ponens argument from the existence of
-        evil to the conclusion that God does not exist.
+        <term>Modus ponens</term> (Latin, roughly <q>the way that
+        affirms</q>) is the most basic conditional inference. From a
+        conditional and the affirmation of its antecedent, we conclude
+        the affirmation of its consequent. We met this form already in
+        <xref ref="sec-premises-conclusions"/> when we looked at the
+        modus-ponens argument from the existence of evil to the
+        conclusion that God does not exist.
       </p>
     </paragraphs>
 
@@ -272,13 +482,12 @@
         </statement>
       </example>
       <p>
-        <term>Modus tollens</term> — <q>the way that denies</q> —
-        runs the conditional in reverse. From a conditional and the
-        denial of its consequent, we conclude the denial of its
-        antecedent. We met this form too, in
-        <xref ref="sec-premises-conclusions"/>: the modus tollens
-        argument from <q>life is not meaningless</q> to the
-        conclusion that God exists.
+        <term>Modus tollens</term> (<q>the way that denies</q>) runs the
+        conditional in reverse. From a conditional and the denial of its
+        consequent, we conclude the denial of its antecedent. We met
+        this form too, in <xref ref="sec-premises-conclusions"/>: the
+        modus tollens argument from <q>life is not meaningless</q> to
+        the conclusion that God exists.
       </p>
     </paragraphs>
 
@@ -337,13 +546,12 @@
       <title>Four forms, one observation</title>
       <p>
         All four forms are valid by their structure alone. Substitute
-        any P, Q, R you like — sentences about elections, about
-        weather, about whether your roommate did the dishes — and
-        the validity holds. We will see all four in Part III as named
-        inference rules in the natural deduction system. For now,
-        recognizing them in everyday reasoning is itself a real
-        skill, and it is what most of the practice in this chapter
-        is about.
+        any P, Q, and R you like (sentences about elections, about
+        weather, about whether your roommate did the dishes) and the
+        argument is still valid. We will see all four in Part III as
+        named inference rules in the natural deduction system. For now,
+        recognizing them in everyday reasoning is a skill of its own,
+        and it is what most of the practice in this chapter is about.
       </p>
     </paragraphs>
 
@@ -367,6 +575,115 @@
       </statement>
     </exploration>
 
+    <exercises xml:id="practice-some-valid-forms">
+      <title>Practice Problems: Some Valid Forms</title>
+      <exercisegroup xml:id="exgroup-practice-some-valid-forms-1">
+        <title>Naming the form</title>
+        <introduction>
+          <p>
+            Each argument has one of the four valid forms. Name the
+            form, and say which sentence is P, which is Q, and (if you
+            need it) which is R. The premises may not come in the usual
+            order, and the conclusion may come first.
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-some-valid-forms-01">
+          <statement>
+            <p>
+              The gallery is closed if it is Monday. It is Monday. So
+              the gallery is closed.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-some-valid-forms-02">
+          <statement>
+            <p>
+              Either the pipe is clogged or the pump has failed. The
+              pump has not failed. So the pipe is clogged.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-some-valid-forms-03">
+          <statement>
+            <p>
+              If the river floods, the trail closes. The trail is not
+              closed. So the river has not flooded.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-some-valid-forms-04">
+          <statement>
+            <p>
+              If the printer is out of toner, the handout won't print.
+              If the handout won't print, we'll have to share the file.
+              So if the printer is out of toner, we'll have to share the
+              file.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-some-valid-forms-05">
+          <statement>
+            <p>
+              The senator does not support the bill. If she had read the
+              report, she would support the bill. So she has not read
+              the report.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-some-valid-forms-06">
+          <statement>
+            <p>
+              We'll have to walk. We can take the bus or we can walk,
+              and the bus isn't an option.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-some-valid-forms-07">
+          <statement>
+            <p>
+              If wages don't rise, workers will leave. Wages aren't
+              rising. So workers will leave.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-some-valid-forms-08">
+          <statement>
+            <p>
+              If the alarm had worked, nobody would still be asleep.
+              Somebody is still asleep. So the alarm did not work.
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+      <exercisegroup xml:id="exgroup-practice-some-valid-forms-2">
+        <title>Supplying the conclusion</title>
+        <introduction>
+          <p>
+            Say what conclusion follows from the premises.
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-some-valid-forms-09">
+          <statement>
+            <p>
+              What follows by hypothetical syllogism from <q>If the vote
+              is postponed, the project stalls</q> and <q>If the project
+              stalls, the grant runs out</q>? Can you also conclude that
+              the grant will run out? Why or why not?
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-some-valid-forms-10">
+          <statement>
+            <p>
+              What follows from <q>Either the data are wrong or the
+              model is wrong</q> and <q>The data are not wrong</q>? Name
+              the form.
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+    </exercises>
+
   </section>
 
   <section xml:id="sec-invalid-forms-counterexamples">
@@ -374,13 +691,11 @@
 
     <introduction>
       <p>
-        Not every argument that <em>looks</em> like a valid form is
-        one. Two forms are easy to mistake for the valid ones we
-        just met. They are not valid, and recognizing them is as
-        important as recognizing the valid forms. Confusing them is
-        one of the most common reasoning errors in real arguments,
-        and being able to spot it is a useful skill in its own
-        right.
+        Not every argument that <em>looks</em> like a valid form is one.
+        Two forms are easy to mistake for the valid ones we just met.
+        They are not valid, and recognizing them is as important as
+        recognizing the valid forms. Confusing them is one of the most
+        common reasoning errors in real arguments.
       </p>
     </introduction>
 
@@ -446,54 +761,161 @@
       </p>
       <p>
         In the studying-and-exam instance, the conclusion does not
-        follow. You could do well anyway — maybe you already knew the
+        follow. You could do well anyway. Maybe you already knew the
         material, or you studied differently, or you got lucky on the
-        questions, or the exam was easy. The conditional describes
-        one path to a good outcome, not the only one.
+        questions, or the exam was easy. The conditional describes one
+        path to a good outcome, not the only one.
       </p>
     </paragraphs>
 
     <paragraphs xml:id="paragraphs-counterexample-method">
       <title>The counterexample method</title>
       <p>
-        The general way to show that an argument form is invalid is
-        to construct a <term>counterexample</term>: an instance of
-        the form in which the premises are all true and the
-        conclusion is false. If even one such instance exists, the
-        form fails — because validity requires that <em>no</em>
-        instance has true premises and a false conclusion.
+        The general way to show that an argument form is invalid is to
+        construct a <term>counterexample</term>: an instance of the form
+        in which the premises are all true and the conclusion is false.
+        If even one such instance exists, the form fails, because
+        validity requires that <em>no</em> instance has true premises
+        and a false conclusion.
       </p>
       <p>
-        Building a counterexample is the work we just did. We took
-        the form <q>If P, then Q. Q. <m>\therefore</m> P.</q> and
-        substituted content where the premises came out true and the
-        conclusion came out false. The streets are wet because the
-        sprinkler ran. The conditional <q>if it is raining, the
-        streets are wet</q> is true. The premise <q>the streets are
-        wet</q> is true. The conclusion <q>it is raining</q> is
-        false. That single counterexample is enough to settle the
-        form's invalidity.
+        Building a counterexample is what we just did. We took the form
+        <q>If P, then Q. Q. <m>\therefore</m> P.</q> and substituted
+        content where the premises came out true and the conclusion came
+        out false. The streets are wet because the sprinkler ran. The
+        conditional <q>if it is raining, the streets are wet</q> is
+        true. The premise <q>the streets are wet</q> is true. The
+        conclusion <q>it is raining</q> is false. That single
+        counterexample is enough to show that the form is invalid.
       </p>
       <p>
-        A few things to notice. First, the counterexample doesn't
-        need to be realistic — it just has to be possible. We could
-        write down something silly, as long as the premises came out
-        true and the conclusion false; the form would still be
-        invalidated. (Realistic counterexamples are usually more
-        persuasive in conversation, but for logic, possibility is
-        enough.) Second, a counterexample to the form invalidates
-        the form, not just one instance. If we have shown that <q>If
-        P, then Q. Q. <m>\therefore</m> P.</q> can have true
-        premises with a false conclusion, we have shown that
-        <em>any</em> argument of that form is invalid, regardless of
-        the content of P and Q. Third, if you cannot find a
-        counterexample after honest effort, that is not yet proof of
-        validity — formal validity proofs come later. But the
-        difficulty of finding a counterexample is at least evidence
-        that the form may be valid. Subsequent chapters' machinery
-        confirms or disconfirms the suspicion.
+        A few things to notice. First, the counterexample doesn't need
+        to be realistic. It just has to be possible. We could write down
+        something silly, as long as the premises came out true and the
+        conclusion false; the form would still be invalidated.
+        (Realistic counterexamples are usually more persuasive in
+        conversation, but for logic, possibility is enough.) Second, a
+        counterexample to the form invalidates the form, not just one
+        instance. If we have shown that <q>If P, then Q. Q.
+        <m>\therefore</m> P.</q> can have true premises with a false
+        conclusion, we have shown that <em>any</em> argument of that
+        form is invalid, regardless of the content of P and Q. Third, if
+        you try for a while and can't find a counterexample, you haven't
+        proven that the form is valid (proofs of validity come later).
+        But the difficulty of finding one is at least some evidence that
+        the form may be valid. The methods in later chapters will let
+        you check.
       </p>
     </paragraphs>
+
+    <exercises xml:id="practice-invalid-forms-counterexamples">
+      <title>Practice Problems: Valid or Invalid?</title>
+      <exercisegroup xml:id="exgroup-practice-invalid-forms-counterexamples-1">
+        <title>Naming the form</title>
+        <introduction>
+          <p>
+            Each argument has one of the four valid forms or one of the
+            two invalid forms. Name the form and say whether the
+            argument is valid.
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-01">
+          <statement>
+            <p>
+              If the dog got out, the gate is open. The gate is open. So
+              the dog got out.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-02">
+          <statement>
+            <p>
+              If the dog got out, the gate is open. The gate is not
+              open. So the dog did not get out.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-03">
+          <statement>
+            <p>
+              If Jordan is a UMW student, then Jordan has a student ID.
+              Jordan is not a UMW student. So Jordan does not have a
+              student ID.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-04">
+          <statement>
+            <p>
+              The company must be hiding something. If it were hiding
+              something, it would refuse to comment, and it has refused
+              to comment.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-05">
+          <statement>
+            <p>
+              If the witness were lying, her story would have changed.
+              Her story has not changed. So the witness is not lying.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-06">
+          <statement>
+            <p>
+              If the grid were reliable, we would not have had three
+              blackouts this summer. We did have three blackouts this
+              summer. So the grid is not reliable.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-07">
+          <statement>
+            <p>
+              You won't get the scholarship. You would get it if you had
+              a 4.0, and you don't have a 4.0.
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+      <exercisegroup xml:id="exgroup-practice-invalid-forms-counterexamples-2">
+        <title>Building counterexamples</title>
+        <introduction>
+          <p>
+            Use the counterexample method from this section.
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-08">
+          <statement>
+            <p>
+              Write an argument with the same form as <q>If the dog got
+              out, the gate is open. The gate is open. So the dog got
+              out.</q> Make your premises obviously true and your
+              conclusion obviously false.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-09">
+          <statement>
+            <p>
+              Show that this form is invalid: If P, then Q. If R, then
+              Q. <m>\therefore</m> If P, then R.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-invalid-forms-counterexamples-10">
+          <statement>
+            <p>
+              Show that this form is invalid: P or Q. P.
+              <m>\therefore</m> Not Q. (Take <q>P or Q</q> to mean that
+              at least one of the two is true.)
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+    </exercises>
+
   </section>
 
   <section xml:id="sec-strength-cogency">
@@ -501,13 +923,13 @@
 
     <introduction>
       <p>
-        Validity belongs to deductive arguments — arguments where the
-        premises are meant to <em>guarantee</em> the conclusion. Many
-        real arguments are not like that. They are inductive:
-        arguments where the premises make the conclusion <em>more
-        likely</em>, but not guaranteed. We met this distinction in
-        <xref ref="sec-language"/>; now we name the standards by
-        which inductive arguments are evaluated.
+        Validity belongs to deductive arguments, where the premises are
+        meant to <em>guarantee</em> the conclusion. Many real arguments
+        are not like that. They are inductive: arguments where the
+        premises make the conclusion <em>more likely</em>, but not
+        guaranteed. We met this distinction in
+        <xref ref="sec-language"/>; now we name the standards by which
+        inductive arguments are evaluated.
       </p>
     </introduction>
 
@@ -527,11 +949,11 @@
       <title>Strength is a matter of degree</title>
       <p>
         Unlike validity, strength is not all-or-nothing. A deductive
-        argument is either valid or it is not — there is no such
-        thing as <q>more valid.</q> But an inductive argument can
-        be moderately strong, very strong, or weak. The premises
-        push the probability of the conclusion in some direction by
-        some amount; the question is how much.
+        argument is either valid or it is not. There is no such thing as
+        <q>more valid.</q> But an inductive argument can be moderately
+        strong, very strong, or weak. The premises push the probability
+        of the conclusion in some direction by some amount; the question
+        is how much.
       </p>
       <example xml:id="ex-strong-inductive">
         <title>A strong inductive argument</title>
@@ -542,10 +964,10 @@
         </statement>
       </example>
       <p>
-        If the premises are true, the conclusion is highly probable.
-        The conclusion is not forced — sample sizes can mislead,
-        populations vary, twelve is small — but the support is real
-        and substantial.
+        If the premises are true, the conclusion is highly probable. The
+        conclusion is not forced (samples can mislead, populations vary,
+        and twelve is small), but the premises do give it substantial
+        support.
       </p>
       <example xml:id="ex-weak-inductive">
         <title>A weak inductive argument</title>
@@ -556,22 +978,21 @@
         </statement>
       </example>
       <p>
-        The premises do support the conclusion <em>slightly</em> —
-        there's some increase in probability — but not enough to draw
-        the conclusion responsibly. One person could get sick for
-        many reasons; one observation is not a pattern. We will be
-        much more careful about the difference between weak and
-        strong inductive evidence in Part IV, where statistical
-        reasoning is the main subject.
+        The premises do support the conclusion <em>slightly</em>.
+        There's some increase in probability, but not enough to draw the
+        conclusion responsibly. One person could get sick for many
+        reasons, and one observation is not a pattern. We will be much
+        more careful about the difference between weak and strong
+        inductive evidence in Part IV, where statistical reasoning is
+        the main subject.
       </p>
       <p>
         Inductive support also has a feature that deductive validity
-        lacks: it can be weakened or overturned by new evidence
-        without anyone having reasoned badly. Chapter 13 calls this
-        property <em>defeasibility</em>. A valid deductive argument
-        with true premises stays sound no matter what new information
-        arrives. A strong inductive argument is always provisional in
-        a way deductive arguments are not.
+        lacks: it can be weakened or overturned by new evidence without
+        anyone having reasoned badly. Chapter 13 calls this property
+        <em>defeasibility</em>. A valid deductive argument with true
+        premises stays sound no matter what new information arrives. A
+        strong inductive argument is always provisional.
       </p>
     </paragraphs>
 
@@ -587,12 +1008,11 @@
     <paragraphs xml:id="paragraphs-cogency-discussion">
       <title>Cogency is the inductive parallel to soundness</title>
       <p>
-        Cogency is to inductive arguments what soundness is to
-        deductive arguments: the structural standard plus a
-        substantive one. A cogent argument is a strong inductive
-        argument whose premises are also true. Cogent arguments give
-        you good reason — not certain, but good — to accept their
-        conclusions.
+        Cogency is to inductive arguments what soundness is to deductive
+        arguments: the structural standard plus a substantive one. A
+        cogent argument is a strong inductive argument whose premises
+        are also true. Cogent arguments give you good reason (though not
+        certainty) to accept their conclusions.
       </p>
       <p>
         The two evaluations track each other:
@@ -602,12 +1022,132 @@
         <li><p>For inductive: <em>strength</em> (structure, in degree) plus true premises gives <em>cogency</em>.</p></li>
       </ul>
       <p>
-        Same shape: a structural property plus a substantive one.
-        Both questions live in every argument; the names just change
-        depending on whether we're being asked to <em>guarantee</em>
-        the conclusion or only to <em>raise its probability</em>.
+        The shape is the same: a structural property plus true premises.
+        You can ask both questions of every argument. The names just
+        change depending on whether the premises are supposed to
+        <em>guarantee</em> the conclusion or only <em>raise its
+        probability</em>.
       </p>
     </paragraphs>
+
+    <exercises xml:id="practice-strength-cogency">
+      <title>Practice Problems: Strength and Cogency</title>
+      <exercisegroup xml:id="exgroup-practice-strength-cogency-1">
+        <title>Strong or weak</title>
+        <introduction>
+          <p>
+            For each inductive argument, say whether it is strong or
+            weak, and whether it is cogent. If you can't tell whether it
+            is cogent, say what you would need to find out.
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-strength-cogency-01">
+          <statement>
+            <p>
+              Every piece of pure copper ever tested has conducted
+              electricity, and there have been a great many tests. So
+              the next piece of pure copper we test will probably
+              conduct electricity.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-strength-cogency-02">
+          <statement>
+            <p>
+              I asked three of my friends about the new dining hall, and
+              all three hated it. So most students at this school
+              probably hate it.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-strength-cogency-03">
+          <statement>
+            <p>
+              Most mammals lay eggs. The platypus is a mammal. So the
+              platypus probably lays eggs.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-strength-cogency-04">
+          <statement>
+            <p>
+              Nearly all birds can fly. The animal in the next room is a
+              bird. So the animal in the next room can probably fly.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-strength-cogency-05">
+          <statement>
+            <p>
+              You accept the argument in the previous problem. Then you
+              learn that the animal in the next room is a penguin. What
+              should you now think about the conclusion? Did you reason
+              badly before?
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-strength-cogency-06">
+          <statement>
+            <p>
+              A poll of 1,000 randomly selected registered voters in the
+              state found that 62 percent support the amendment. So a
+              majority of the state's registered voters probably support
+              the amendment.
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+      <exercisegroup xml:id="exgroup-practice-strength-cogency-2">
+        <title>Short answers</title>
+        <introduction>
+          <p>
+            Answer the following.
+          </p>
+        </introduction>
+        <exercise xml:id="ex-practice-strength-cogency-07">
+          <statement>
+            <p>
+              Rank these arguments from strongest to weakest, and
+              explain your ranking. (a) Two of my classmates got flat
+              tires somewhere in town this month, so there is probably
+              broken glass on Route 3. (b) Six of my classmates got flat
+              tires on the same block of Route 3 this morning, so there
+              is probably broken glass on Route 3. (c) One of my
+              classmates got a flat tire on Route 3 this morning, so
+              there is probably broken glass on Route 3.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-strength-cogency-08">
+          <statement>
+            <p>
+              True or false: If an inductive argument has true premises
+              and a false conclusion, then it must have been weak.
+              Explain.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-strength-cogency-09">
+          <statement>
+            <p>
+              True or false: One inductive argument can be stronger than
+              another, but one deductive argument can't be more valid
+              than another. Explain.
+            </p>
+          </statement>
+        </exercise>
+        <exercise xml:id="ex-practice-strength-cogency-10">
+          <statement>
+            <p>
+              Go back to the argument about the new dining hall. Change
+              the premise so that the argument is much stronger. Then
+              explain why your version is stronger.
+            </p>
+          </statement>
+        </exercise>
+      </exercisegroup>
+    </exercises>
+
   </section>
 
   <section xml:id="sec-where-headed-ch3">
@@ -615,38 +1155,36 @@
 
     <introduction>
       <p>
-        This chapter built the vocabulary. It did not build the
-        procedures.
+        We now have the vocabulary. We don't yet have the procedures.
       </p>
     </introduction>
 
     <paragraphs xml:id="paragraphs-where-headed-ch3-summary">
       <title>What this chapter gave us</title>
       <p>
-        We can now ask <q>is this argument any good?</q> with
-        structure. We have names for the four situations one finds
-        in real arguments: valid and sound (the deductive gold
-        standard); valid but unsound (structurally fine, but resting
-        on a false premise — push back on the premise); strong and
-        cogent (the inductive gold standard); and strong but
-        uncogent (good inductive structure on shaky factual ground —
-        same problem, different domain). We have four valid
-        deductive forms, two invalid forms that look like them, and
-        the counterexample method as the basic test for invalidity.
+        We can now be more precise when we ask <q>is this argument any
+        good?</q> We have names for four situations you will run into:
+        valid and sound (the deductive gold standard); valid but unsound
+        (the structure is fine, but a premise is false, so push back on
+        the premise); strong and cogent (the inductive gold standard);
+        and strong but uncogent (the inductive version of the same
+        problem). We also have names for the arguments that fail the
+        first question: invalid and weak. We have four valid deductive
+        forms, two invalid forms that look like them, and the
+        counterexample method as the basic test for invalidity.
       </p>
       <p>
-        What we don't yet have are general procedures for evaluating
-        arbitrary arguments. We have hand-classified a handful of
-        forms in this chapter. The rest of the book builds the
-        machinery for doing this work systematically.
+        What we don't yet have are general procedures. In this chapter
+        we sorted a handful of forms by hand. The rest of the book gives
+        us ways to do it systematically.
       </p>
     </paragraphs>
 
     <paragraphs xml:id="paragraphs-where-headed-ch3-pivot">
       <title>What's coming</title>
       <p>
-        The chapters that follow build that machinery in different
-        domains.
+        Most of the chapters that follow give us procedures for
+        different kinds of arguments.
       </p>
       <ul>
         <li>
@@ -654,10 +1192,9 @@
             <alert>Part II: categorical logic.</alert> Venn diagrams
             will let us evaluate arguments built from categorical
             statements (<q>All As are Bs</q>, <q>No As are Bs</q>,
-            <q>Some As are Bs</q>, <q>Some As are not Bs</q>). This
-            is the natural home for the syllogisms first studied by
-            Aristotle, and it is the machinery for an important
-            class of everyday arguments.
+            <q>Some As are Bs</q>, <q>Some As are not Bs</q>). These are
+            the syllogisms first studied by Aristotle, and a lot of
+            everyday arguments fit the pattern.
           </p>
         </li>
         <li>
@@ -675,18 +1212,17 @@
         <li>
           <p>
             <alert>Part IV: inductive and statistical reasoning.</alert>
-            The strength evaluation gets a serious workout here,
-            where statistical inference, probability, and reasoning
-            under uncertainty become the main tools. Cogency is the
-            standard those tools are computing.
+            Here we get more careful about strength, using probability
+            and statistical inference to say how much support the
+            evidence gives a conclusion.
           </p>
         </li>
       </ul>
       <p>
-        Validity and soundness, strength and cogency, are the
-        standards each of those domains is computing. The technical
-        chapters give us the procedures; this chapter named what the
-        procedures are for.
+        Validity and strength are the standards we'll be testing for in
+        those chapters. Soundness and cogency will always need one more
+        step from you, which is finding out whether the premises are
+        true.
       </p>
     </paragraphs>
   </section>
@@ -700,7 +1236,7 @@
     </p>
 
     <p>
-      <alert>The Two Questions (§3.1).</alert> Evaluating an
+      <alert>The Two Questions (<xref ref="sec-two-questions"/>).</alert> Evaluating an
       argument requires two different questions. First, do the
       premises support the conclusion in the right way? Second, are
       the premises actually true or acceptable? These questions are
@@ -709,7 +1245,7 @@
     </p>
 
     <p>
-      <alert>Validity and Soundness (§3.2).</alert> A deductive
+      <alert>Validity and Soundness (<xref ref="sec-validity-soundness"/>).</alert> A deductive
       argument is valid when it is impossible for all its premises to
       be true and its conclusion false. Soundness adds truth: a sound
       argument is valid and has all true premises. Validity is about
@@ -717,7 +1253,7 @@
     </p>
 
     <p>
-      <alert>Some Valid Forms (§3.3).</alert> Modus ponens, modus
+      <alert>Some Valid Forms (<xref ref="sec-some-valid-forms"/>).</alert> Modus ponens, modus
       tollens, disjunctive syllogism, and hypothetical syllogism are
       common valid deductive forms. Their validity does not depend on
       the subject matter of the argument. If an argument really has
@@ -726,7 +1262,7 @@
     </p>
 
     <p>
-      <alert>Two Invalid Forms and the Counterexample Method (§3.4).</alert>
+      <alert>Two Invalid Forms and the Counterexample Method (<xref ref="sec-invalid-forms-counterexamples"/>).</alert>
       Affirming the consequent and denying the antecedent are invalid
       conditional forms. The counterexample method tests invalidity by
       asking whether the same form could have true premises and a
@@ -734,7 +1270,7 @@
     </p>
 
     <p>
-      <alert>Inductive Strength and Cogency (§3.5).</alert> Inductive
+      <alert>Inductive Strength and Cogency (<xref ref="sec-strength-cogency"/>).</alert> Inductive
       arguments aim to make their conclusions probable rather than
       certain. A strong inductive argument makes its conclusion highly
       probable if its premises are true. A cogent argument is strong
@@ -742,7 +1278,7 @@
     </p>
 
     <p>
-      <alert>Where We're Headed (§3.6).</alert> The standards from
+      <alert>Where We're Headed (<xref ref="sec-where-headed-ch3"/>).</alert> The standards from
       this chapter organize the rest of the book. Categorical logic,
       sentential logic, natural deduction, and statistical reasoning
       are all more precise tools for answering the support question.
@@ -758,47 +1294,47 @@
     <dl>
       <li xml:id="term-ch3-affirming-consequent">
         <title>Affirming the consequent</title>
-        <p>An invalid conditional form: if P then Q; Q; therefore P. (§3.4)</p>
+        <p>An invalid conditional form: if P then Q; Q; therefore P. (<xref ref="sec-invalid-forms-counterexamples"/>)</p>
       </li>
       <li xml:id="term-ch3-cogency">
         <title>Cogency</title>
-        <p>The inductive parallel to soundness: a cogent argument is strong and has true or acceptable premises. (§3.5)</p>
+        <p>The inductive parallel to soundness: a cogent argument is strong and has true or acceptable premises. (<xref ref="sec-strength-cogency"/>)</p>
       </li>
       <li xml:id="term-ch3-counterexample-method">
         <title>Counterexample method</title>
-        <p>A method for showing invalidity by constructing an argument with the same form, true premises, and a false conclusion. (§3.4)</p>
+        <p>A method for showing invalidity by constructing an argument with the same form, true premises, and a false conclusion. (<xref ref="sec-invalid-forms-counterexamples"/>)</p>
       </li>
       <li xml:id="term-ch3-denying-antecedent">
         <title>Denying the antecedent</title>
-        <p>An invalid conditional form: if P then Q; not P; therefore not Q. (§3.4)</p>
+        <p>An invalid conditional form: if P then Q; not P; therefore not Q. (<xref ref="sec-invalid-forms-counterexamples"/>)</p>
       </li>
       <li xml:id="term-ch3-disjunctive-syllogism">
         <title>Disjunctive syllogism</title>
-        <p>A valid form: either P or Q; not P; therefore Q. (§3.3)</p>
+        <p>A valid form: either P or Q; not P; therefore Q. (<xref ref="sec-some-valid-forms"/>)</p>
       </li>
       <li xml:id="term-ch3-hypothetical-syllogism">
         <title>Hypothetical syllogism</title>
-        <p>A valid form that chains conditionals: if P then Q; if Q then R; therefore if P then R. (§3.3)</p>
+        <p>A valid form that chains conditionals: if P then Q; if Q then R; therefore if P then R. (<xref ref="sec-some-valid-forms"/>)</p>
       </li>
       <li xml:id="term-ch3-modus-ponens">
         <title>Modus ponens</title>
-        <p>A valid form: if P then Q; P; therefore Q. (§3.3)</p>
+        <p>A valid form: if P then Q; P; therefore Q. (<xref ref="sec-some-valid-forms"/>)</p>
       </li>
       <li xml:id="term-ch3-modus-tollens">
         <title>Modus tollens</title>
-        <p>A valid form: if P then Q; not Q; therefore not P. (§3.3)</p>
+        <p>A valid form: if P then Q; not Q; therefore not P. (<xref ref="sec-some-valid-forms"/>)</p>
       </li>
       <li xml:id="term-ch3-soundness">
         <title>Soundness</title>
-        <p>A property of deductive arguments: a sound argument is valid and has all true premises. (§3.2)</p>
+        <p>A property of deductive arguments: a sound argument is valid and has all true premises. (<xref ref="sec-validity-soundness"/>)</p>
       </li>
       <li xml:id="term-ch3-strength">
         <title>Strength</title>
-        <p>A property of inductive arguments: a strong argument makes its conclusion highly probable if its premises are true. (§3.5)</p>
+        <p>A property of inductive arguments: a strong argument makes its conclusion highly probable if its premises are true. (<xref ref="sec-strength-cogency"/>)</p>
       </li>
       <li xml:id="term-ch3-validity">
         <title>Validity</title>
-        <p>A property of deductive arguments: if the premises were all true, the conclusion would have to be true. (§3.2)</p>
+        <p>A property of deductive arguments: if the premises were all true, the conclusion would have to be true. (<xref ref="sec-validity-soundness"/>)</p>
       </li>
     </dl>
 
@@ -874,10 +1410,9 @@
       <title>Exercise Set 3: Constructing Counterexamples</title>
       <introduction>
         <p>
-          For each invalid form below, construct a counterexample —
-          an instance of the form with all premises true and the
-          conclusion false. Briefly explain why your counterexample
-          works.
+          For each invalid form below, construct a counterexample: an
+          instance of the form with all premises true and the conclusion
+          false. Briefly explain why your counterexample works.
         </p>
       </introduction>
       <exercise xml:id="ex-ch3-s03-01">
@@ -992,13 +1527,13 @@
       <title>Writing Prompt</title>
       <introduction>
         <p>
-          This prompt connects to Field Exercise 3-1.
+          This prompt connects to <xref ref="field-3-3-1"/>.
         </p>
       </introduction>
       <exercise xml:id="ex-ch3-writing-01">
         <statement>
           <p>
-            Take the invalid argument you found in Field Exercise 3-1.
+            Take the invalid argument you found in <xref ref="field-3-3-1"/>.
             Build a counterexample: an argument with the same
             <em>form</em> but obviously true premises and an obviously
             false conclusion. Then write a short paragraph explaining
