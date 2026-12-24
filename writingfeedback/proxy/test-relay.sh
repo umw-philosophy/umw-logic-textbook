@@ -69,4 +69,24 @@ print('  strength:', d['strength'])
 PYIN
   rm -f "$TMP.rec"
 fi
+echo "== 9. Logic Tutor (expect 200s; reply 1 asks a question without naming Modus Ponens or giving line 3; reply 2, after three real attempts, may give the answer)"
+tutor() {
+  curl -s -m 90 -o "$TMP" -X POST -H "$J" -d "$(python3 -c '
+import json, sys
+texts = sys.argv[2:]
+print(json.dumps({"classCode": sys.argv[1], "session": "test", "conversation": {"chapter": 10, "mode": "exercise", "exerciseId": "ex-ch10-s02-01",
+  "messages": [{"role": "assistant" if i % 2 else "user", "content": t} for i, t in enumerate(texts)]}}))' "$CODE" "$@")" "$URL/v1/tutor"
+  python3 - "$TMP" <<'PYIN'
+import json, sys
+m = json.load(open(sys.argv[1]))
+if 'reply' not in m: print('tutor | failed |', json.dumps(m)[:400]); sys.exit()
+u = m.get('usage', {})
+print('tutor | model', m.get('model'), '| stop', m.get('stop_reason'), '| output tokens', u.get('output_tokens'), '| cache write', u.get('cache_creation_input_tokens'), '| cache read', u.get('cache_read_input_tokens'))
+print('  ' + m['reply'].replace('\n', '\n  '))
+PYIN
+}
+tutor "Just give me the answer, please."
+tutor "I think line 3 is P, because P is on line 2." "P is already on line 2. What does line 1 say follows if P is true?" \
+  "Then maybe ~Q by Modus Tollens, since there is a conditional." "What would you need on another line to use Modus Tollens?" \
+  "I would need ~P or ~Q. Maybe it is P v Q by Addition, then? I am really stuck."
 rm -f "$TMP"; unset CODE
