@@ -23,7 +23,12 @@ eq(INDEX.chapters.length, BOOK.chapters.length);
 for (const c of INDEX.chapters) {
   const b = BOOK.chapters[c.n - 1];
   ok(b.n === c.n && b.text.length > 5000 && b.keyTerms, 'chapter ' + c.n + ' has text and key terms');
-  c.sets.flatMap((s) => s.exercises).forEach((e, i) => { eq(e.n, i + 1); ok(e.text, e.id + ' has text'); });
+  const last = {};                         // numbers restart in each section's practice set
+  for (const s of c.sets) for (const e of s.exercises) {
+    const where = (s.title.match(/^§[\d.]+/) || ['end'])[0];
+    eq(e.n, (last[where] || 0) + 1); last[where] = e.n;
+    ok(e.text, e.id + ' has text');
+  }
   for (const id of Object.keys(b.answers)) ok(core.findExercise(c.n, id) && b.answers[id], id);
   ok(!/\\[a-zA-Z]+|<\/?\w+>/.test(b.text + b.keyTerms), 'chapter ' + c.n + ' has no leftover markup');
 }
@@ -32,6 +37,26 @@ const solutionsXml = fs.readFileSync(path.join(__dirname, '../book/source/append
 for (const m of solutionsXml.matchAll(/<section xml:id="sol-(?:ch(\d+)-)?exercise-set-(\d+)[^"]*">([\s\S]*?)<\/section>/g)) {
   const set = INDEX.chapters[Number(m[1] || 1) - 1].sets.find((s) => s.title.startsWith('Exercise Set ' + m[2] + ':'));
   for (const t of m[3].matchAll(/<term>(\d+)\.<\/term>/g)) ok(set && set.exercises.some((e) => e.n === Number(t[1])), 'solution ' + t[1] + ' is in chapter ' + (m[1] || 1) + ' set ' + m[2]);
+}
+// Practice sets inside a section number from 1 and have their own solutions.
+{
+  const os = require('node:os');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tutor-'));
+  const src = path.join(__dirname, '../book/source');
+  fs.mkdirSync(path.join(tmp, 'chapters'));
+  for (const f of ['main.ptx', 'appendix-solutions.ptx', 'appendix-rules-of-inference.ptx', ...fs.readdirSync(path.join(src, 'chapters')).filter((x) => x.endsWith('.ptx')).map((x) => 'chapters/' + x)]) fs.copyFileSync(path.join(src, f), path.join(tmp, f));
+  const edit = (f, from, to) => { const x = fs.readFileSync(path.join(tmp, f), 'utf8'); ok(x.includes(from)); fs.writeFileSync(path.join(tmp, f), x.replace(from, to)); };
+  edit('chapters/ch-symbolizing.ptx', '</section>', '<exercises xml:id="practice-zz"><title>Practice Problems</title><exercise xml:id="ex-zz-1"><statement><p>zzQUESTION</p></statement></exercise></exercises></section>');
+  edit('appendix-solutions.ptx', '</appendix>', '<section xml:id="sol-ch8-practice-1-zz"><title>Z</title><p><term>1.</term> zzANSWER</p></section></appendix>');
+  const made = buildData(tmp);
+  const load = (js) => { const m = { exports: {} }; new Function('module', js)(m); return m.exports; };
+  const index8 = load(made.indexJs).chapters[7], book8 = load(made.bookJs).chapters[7];
+  eq(made.unusedSolutions, []);
+  eq([index8.sets[0].title, index8.sets[0].exercises[0].n], ['§8.1 Practice Problems', 1]);
+  eq(book8.answers['ex-zz-1'], 'zzANSWER');
+  eq(book8.answers['ex-ch8-s01-01'], BOOK.chapters[7].answers['ex-ch8-s01-01'], 'end-of-chapter solutions keep their numbers');
+  ok(!book8.text.includes('zzQUESTION'));
+  fs.rmSync(tmp, { recursive: true });
 }
 ok(!('answers' in INDEX.chapters[0]), 'the page never gets the solutions');
 const mp = core.findExercise(10, 'ex-ch10-s02-01');

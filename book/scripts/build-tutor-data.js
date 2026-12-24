@@ -16,6 +16,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const SOURCE = path.join(ROOT, 'book', 'source');
+let source = SOURCE;                       // the tests build from a copy
 const OUT = path.join(ROOT, 'logictutor');
 const RULES_FILE = 'appendix-rules-of-inference.ptx';
 const SOLUTIONS_FILE = 'appendix-solutions.ptx';
@@ -54,7 +55,7 @@ function parseXml(xml, file) {
   if (end !== xml.length || stack.length !== 1) throw new Error(file + ': the XML ends early');
   return root;
 }
-const readXml = (rel) => parseXml(fs.readFileSync(path.join(SOURCE, rel), 'utf8'), rel);
+const readXml = (rel) => parseXml(fs.readFileSync(path.join(source, rel), 'utf8'), rel);
 const elements = (node) => node.kids.filter((k) => typeof k === 'object');
 const child = (node, tag) => elements(node).find((k) => k.tag === tag);
 function find(node, tag, out = []) {
@@ -136,22 +137,27 @@ function block(node) {
 
 // ---------------------------------------------------------------- the book
 function chapterFiles() {
-  const main = fs.readFileSync(path.join(SOURCE, 'main.ptx'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  const main = fs.readFileSync(path.join(source, 'main.ptx'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   return [...main.matchAll(/<xi:include\s+href="(chapters\/[^"]+\.ptx)"/g)].map((m) => m[1]);
 }
 
-// Selected Solutions, by chapter and exercise number. Chapter 1's section ids have no "ch1".
+// Selected Solutions, keyed chapter.set.number. Numbers run through all the
+// end-of-chapter sets (set "end") and restart in each section's practice set
+// (set = the section's number, from ids like sol-ch3-practice-2-validity).
+// Chapter 1's section ids have no "ch1".
 function readSolutions() {
   const out = new Map();
   for (const sec of elements(child(readXml(SOLUTIONS_FILE), 'appendix')).filter((k) => k.tag === 'section')) {
     const chapter = Number((sec.attrs['xml:id'].match(/^sol-ch(\d+)-/) || [, 1])[1]);
+    const practice = sec.attrs['xml:id'].match(/^sol-(?:ch\d+-)?practice-(\d+)-/);
+    const prefix = chapter + '.' + (practice ? practice[1] : 'end') + '.';
     let key = null;
     for (const k of elements(sec)) {
       if (k.tag === 'title') continue;
       const first = elements(k)[0];
       const n = k.tag === 'p' && first && first.tag === 'term' && /^\s*(\d+)\.\s*$/.exec(rawText(first));
       let text = block(k);
-      if (n) { key = chapter + '.' + n[1]; text = text.replace(/^\d+\.\s*/, ''); if (out.has(key)) throw new Error('Two solutions for ' + key); out.set(key, ''); }
+      if (n) { key = prefix + n[1]; text = text.replace(/^\d+\.\s*/, ''); if (out.has(key)) throw new Error('Two solutions for ' + key); out.set(key, ''); }
       if (key && text) out.set(key, (out.get(key) + '\n' + text).trim());
     }
   }
@@ -171,7 +177,8 @@ function umd(globalName, header, data) {
 `;
 }
 
-function buildData() {
+function buildData(from = SOURCE) {
+  source = from;
   labels.clear(); unknownLatex.clear();
   const docs = chapterFiles().map((rel) => child(readXml(rel), 'chapter'));
   docs.forEach((ch, i) => {
@@ -189,27 +196,36 @@ function buildData() {
     const parts = [];
     let keyTerms = '', s = 0;
     const sets = [], answers = {};
+    // An <exercises> division holds exercisegroups, or exercises directly. The
+    // numbering runs through the whole division, as printed.
+    const addSets = (division, where) => {
+      const label = where === 'end' ? '' : '§' + n + '.' + where + ' ';
+      const groups = elements(division).filter((x) => x.tag === 'exercisegroup');
+      if (elements(division).some((x) => x.tag === 'exercise')) groups.unshift(division);
+      let num = 0;
+      for (const g of groups) {
+        const intro = child(g, 'introduction');
+        const set = { title: label + (titleOf(g) || titleOf(division) || 'Practice'), intro: intro ? block(intro) : '', exercises: [] };
+        for (const e of elements(g).filter((x) => x.tag === 'exercise')) {
+          num++;
+          const id = e.attrs['xml:id'];
+          const key = n + '.' + where + '.' + num;
+          set.exercises.push({ id, n: num, text: block(child(e, 'statement') || e) });
+          if (solutions.has(key)) { answers[id] = solutions.get(key); unused.delete(key); }
+        }
+        sets.push(set);
+      }
+    };
     for (const k of elements(ch)) {
       if (k.tag === 'introduction') parts.push(block(k));
       else if (k.tag === 'section') {
         s++;
-        const text = block({ ...k, kids: k.kids.filter((x) => x.tag !== 'title') });
+        const text = block({ ...k, kids: k.kids.filter((x) => x.tag !== 'title' && x.tag !== 'exercises') });
         if (/key terms/i.test(titleOf(k))) keyTerms = text;
         else parts.push('## §' + n + '.' + s + ' ' + titleOf(k) + '\n' + text);
+        for (const x of elements(k).filter((y) => y.tag === 'exercises')) addSets(x, String(s));
       } else if (k.tag === 'exercises') {
-        let num = 0;                       // numbering runs through the whole chapter, as printed
-        for (const g of elements(k).filter((x) => x.tag === 'exercisegroup')) {
-          const intro = child(g, 'introduction');
-          const set = { title: titleOf(g), intro: intro ? block(intro) : '', exercises: [] };
-          for (const e of elements(g).filter((x) => x.tag === 'exercise')) {
-            num++;
-            const id = e.attrs['xml:id'];
-            const key = n + '.' + num;
-            set.exercises.push({ id, n: num, text: block(child(e, 'statement') || e) });
-            if (solutions.has(key)) { answers[id] = solutions.get(key); unused.delete(key); }
-          }
-          sets.push(set);
-        }
+        addSets(k, 'end');
       } else if (k.tag !== 'title') parts.push(block(k));
     }
     index.push({ n, title: titleOf(ch), sets });
