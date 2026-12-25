@@ -1,8 +1,9 @@
-// UMW Argument Feedback relay (Cloudflare Worker).
+// UMW logic apps relay (Cloudflare Worker): Argument Feedback and the Logic Tutor.
 //
-// Holds the nebulaONE key and forwards only the app's own requests to the
+// Holds the nebulaONE key and forwards only the apps' own requests to the
 // gateway. The browser never sees the key, and it cannot send instructions:
-// the relay builds every request itself from ../feedback-prompts.js.
+// the relay builds every request itself, from ../feedback-prompts.js for
+// /v1/feedback and from ../../logictutor/tutor-prompts.js for /v1/tutor.
 // Stores nothing and logs no request bodies.
 //
 // Secrets (set with `npx wrangler secret put NAME`):
@@ -12,6 +13,7 @@
 // Vars (wrangler.jsonc): MODEL, ALLOWED_ORIGINS
 
 import FeedbackPrompts from '../feedback-prompts.js';
+import TutorPrompts from '../../logictutor/tutor-prompts.js';
 
 const MAX_BODY_BYTES = 60000;
 const FEEDBACK_TASKS = new Set(['reconstruct', 'diagnose', 'followup']);
@@ -45,16 +47,18 @@ export default {
     if (request.method === 'GET' && url.pathname === '/') {
       return reply(200, { ok: true, service: 'umw-argument-feedback-relay' });
     }
-    if (request.method !== 'POST' || url.pathname !== '/v1/feedback') {
+    const tutor = url.pathname === '/v1/tutor';
+    if (request.method !== 'POST' || !(tutor || url.pathname === '/v1/feedback')) {
       return reply(404, { error: 'not_found' });
     }
 
     // Rate limit first, so rejected requests cost nothing downstream.
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const { success } = await env.RATE_LIMITER.limit({ key: ip });
-    if (!success) {
-      return reply(429, { error: 'rate_limited', message: 'Too many requests. Wait a minute and try again.' });
-    }
+    const tooMany = () => reply(429, { error: 'rate_limited', message: 'Too many requests. Wait a minute and try again.' });
+    // A class on campus wifi can share one IP address, so the tutor allows more
+    // per address here and limits each conversation below.
+    const { success } = await (tutor ? env.TUTOR_RATE_LIMITER : env.RATE_LIMITER).limit({ key: ip });
+    if (!success) return tooMany();
 
     if (Number(request.headers.get('Content-Length') || 0) > MAX_BODY_BYTES) {
       return reply(413, { error: 'too_large' });
@@ -70,10 +74,22 @@ export default {
 
     const codes = (env.CLASS_CODES || '').split(',').map(s => s.trim()).filter(Boolean);
     const code = typeof body.classCode === 'string' ? body.classCode.trim() : '';
-    if (!codes.length || !codes.includes(code)) return reply(403, { error: 'bad_class_code' });
+    if (!codes.length || !codes.includes(code)) {
+      // Wrong codes on the tutor route get the strict per-address limit, so it is no easier to guess codes there.
+      if (tutor && !(await env.RATE_LIMITER.limit({ key: ip })).success) return tooMany();
+      return reply(403, { error: 'bad_class_code' });
+    }
 
     let apiBody;
-    if (body.task === 'ping') apiBody = pingRequest(env);
+    if (tutor) {
+      const session = typeof body.session === 'string' ? body.session.slice(0, 40) : '';
+      if (!(await env.RATE_LIMITER.limit({ key: 'tutor:' + ip + ':' + session })).success) return tooMany();
+      let built;
+      try { built = TutorPrompts.buildRequest(body.conversation, env.MODEL); }
+      catch { return reply(400, { error: 'bad_payload', errors: ['The request could not be read.'] }); }
+      if (!built.ok) return reply(400, { error: 'bad_payload', errors: built.errors });
+      apiBody = built.body;
+    } else if (body.task === 'ping') apiBody = pingRequest(env);
     else if (FEEDBACK_TASKS.has(body.task)) {
       let built;
       try { built = FeedbackPrompts.buildRequest(body.task, body.payload, env.MODEL); }
@@ -105,6 +121,10 @@ export default {
     }
     let data;
     try { data = JSON.parse(text); } catch { return reply(502, { error: 'gateway_bad_json' }); }
+    if (tutor) {
+      const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+      return reply(200, { model: data.model, stop_reason: data.stop_reason, reply: text, usage: data.usage });
+    }
     return reply(200, { model: data.model, stop_reason: data.stop_reason, content: data.content, usage: data.usage });
   }
 };
