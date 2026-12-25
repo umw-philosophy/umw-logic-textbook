@@ -1027,6 +1027,316 @@
    "title": "Evaluating Arguments: Validity and Strength",
    "sets": [
     {
+     "title": "§3.1 Evaluating arguments",
+     "intro": "For each argument, answer the two questions separately. Do the premises support the conclusion? Are the premises true? Explain each answer in a sentence or two. You don't need any technical vocabulary yet.",
+     "exercises": [
+      {
+       "id": "ex-practice-two-questions-01",
+       "n": 1,
+       "text": "All whales are mammals. All mammals breathe air. So all whales breathe air."
+      },
+      {
+       "id": "ex-practice-two-questions-02",
+       "n": 2,
+       "text": "All birds can fly. Penguins are birds. So penguins can fly."
+      },
+      {
+       "id": "ex-practice-two-questions-03",
+       "n": 3,
+       "text": "Richmond is in Virginia. Virginia is south of Pennsylvania. So Fredericksburg is on the Rappahannock River."
+      },
+      {
+       "id": "ex-practice-two-questions-04",
+       "n": 4,
+       "text": "All planets are stars. All moons are stars. So all planets are moons."
+      },
+      {
+       "id": "ex-practice-two-questions-05",
+       "n": 5,
+       "text": "Every U.S. president has been at least thirty-five years old while in office. Abraham Lincoln was a U.S. president. So Lincoln was at least thirty-five years old while in office."
+      },
+      {
+       "id": "ex-practice-two-questions-06",
+       "n": 6,
+       "text": "Most people who text while driving don't crash on any given trip. So texting while driving is safe."
+      }
+     ]
+    },
+    {
+     "title": "§3.1 Short answers",
+     "intro": "Now answer the following.",
+     "exercises": [
+      {
+       "id": "ex-practice-two-questions-07",
+       "n": 7,
+       "text": "A friend tells you, “I agree with every one of your premises, but I still don't think your conclusion follows.” Which of the two questions is your friend raising? What would you need to show in order to answer?"
+      },
+      {
+       "id": "ex-practice-two-questions-08",
+       "n": 8,
+       "text": "A friend tells you, “Sure, if all of that were true, you'd be right.” Which of the two questions is your friend raising? What would you need to show in order to answer?"
+      },
+      {
+       "id": "ex-practice-two-questions-09",
+       "n": 9,
+       "text": "You find out that an argument's conclusion is true. Does that tell you whether the argument is good? Explain, using an example."
+      },
+      {
+       "id": "ex-practice-two-questions-10",
+       "n": 10,
+       "text": "Pick a claim you believe. Write two short arguments for it, one in which the premises support the claim and one in which they don't. Keep all the premises true if you can."
+      }
+     ]
+    },
+    {
+     "title": "§3.2 Sorting arguments",
+     "intro": "For each argument, decide whether it is valid and sound, valid but unsound, or invalid. Use the definitions: could the premises all be true while the conclusion is false?",
+     "exercises": [
+      {
+       "id": "ex-practice-validity-soundness-01",
+       "n": 1,
+       "text": "All squares are rectangles. All rectangles have four sides. So all squares have four sides."
+      },
+      {
+       "id": "ex-practice-validity-soundness-02",
+       "n": 2,
+       "text": "All mammals lay eggs. All cats are mammals. So all cats lay eggs."
+      },
+      {
+       "id": "ex-practice-validity-soundness-03",
+       "n": 3,
+       "text": "If Abraham Lincoln was president, then he lived in the White House. Lincoln was president. So Lincoln lived in the White House."
+      },
+      {
+       "id": "ex-practice-validity-soundness-04",
+       "n": 4,
+       "text": "All snakes are reptiles. All lizards are reptiles. So all snakes are lizards."
+      },
+      {
+       "id": "ex-practice-validity-soundness-05",
+       "n": 5,
+       "text": "All roses are animals. All animals are plants. So all roses are plants."
+      },
+      {
+       "id": "ex-practice-validity-soundness-06",
+       "n": 6,
+       "text": "Some Virginians are farmers. Some farmers are musicians. So some Virginians are musicians."
+      }
+     ]
+    },
+    {
+     "title": "§3.2 True or false",
+     "intro": "Say whether each statement is true or false, and explain your answer.",
+     "exercises": [
+      {
+       "id": "ex-practice-validity-soundness-07",
+       "n": 7,
+       "text": "A valid argument can have a false conclusion."
+      },
+      {
+       "id": "ex-practice-validity-soundness-08",
+       "n": 8,
+       "text": "A sound argument can have a false conclusion."
+      },
+      {
+       "id": "ex-practice-validity-soundness-09",
+       "n": 9,
+       "text": "If an argument's premises and conclusion are all true, then the argument is valid."
+      },
+      {
+       "id": "ex-practice-validity-soundness-10",
+       "n": 10,
+       "text": "If an argument is valid and its conclusion is false, then at least one of its premises is false."
+      }
+     ]
+    },
+    {
+     "title": "§3.3 Naming the form",
+     "intro": "Each argument has one of the four valid forms. Name the form, and say which sentence is P, which is Q, and (if you need it) which is R. The premises may not come in the usual order, and the conclusion may come first.",
+     "exercises": [
+      {
+       "id": "ex-practice-some-valid-forms-01",
+       "n": 1,
+       "text": "The gallery is closed if it is Monday. It is Monday. So the gallery is closed."
+      },
+      {
+       "id": "ex-practice-some-valid-forms-02",
+       "n": 2,
+       "text": "Either the pipe is clogged or the pump has failed. The pump has not failed. So the pipe is clogged."
+      },
+      {
+       "id": "ex-practice-some-valid-forms-03",
+       "n": 3,
+       "text": "If the river floods, the trail closes. The trail is not closed. So the river has not flooded."
+      },
+      {
+       "id": "ex-practice-some-valid-forms-04",
+       "n": 4,
+       "text": "If the printer is out of toner, the handout won't print. If the handout won't print, we'll have to share the file. So if the printer is out of toner, we'll have to share the file."
+      },
+      {
+       "id": "ex-practice-some-valid-forms-05",
+       "n": 5,
+       "text": "The senator does not support the bill. If she had read the report, she would support the bill. So she has not read the report."
+      },
+      {
+       "id": "ex-practice-some-valid-forms-06",
+       "n": 6,
+       "text": "We'll have to walk. We can take the bus or we can walk, and the bus isn't an option."
+      },
+      {
+       "id": "ex-practice-some-valid-forms-07",
+       "n": 7,
+       "text": "If wages don't rise, workers will leave. Wages aren't rising. So workers will leave."
+      },
+      {
+       "id": "ex-practice-some-valid-forms-08",
+       "n": 8,
+       "text": "If the alarm had worked, nobody would still be asleep. Somebody is still asleep. So the alarm did not work."
+      }
+     ]
+    },
+    {
+     "title": "§3.3 Supplying the conclusion",
+     "intro": "Say what conclusion follows from the premises.",
+     "exercises": [
+      {
+       "id": "ex-practice-some-valid-forms-09",
+       "n": 9,
+       "text": "What follows by hypothetical syllogism from “If the vote is postponed, the project stalls” and “If the project stalls, the grant runs out”? Can you also conclude that the grant will run out? Why or why not?"
+      },
+      {
+       "id": "ex-practice-some-valid-forms-10",
+       "n": 10,
+       "text": "What follows from “Either the data are wrong or the model is wrong” and “The data are not wrong”? Name the form."
+      }
+     ]
+    },
+    {
+     "title": "§3.4 Naming the form",
+     "intro": "Each argument has one of the four valid forms or one of the two invalid forms. Name the form and say whether the argument is valid.",
+     "exercises": [
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-01",
+       "n": 1,
+       "text": "If the dog got out, the gate is open. The gate is open. So the dog got out."
+      },
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-02",
+       "n": 2,
+       "text": "If the dog got out, the gate is open. The gate is not open. So the dog did not get out."
+      },
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-03",
+       "n": 3,
+       "text": "If Jordan is a UMW student, then Jordan has a student ID. Jordan is not a UMW student. So Jordan does not have a student ID."
+      },
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-04",
+       "n": 4,
+       "text": "The company must be hiding something. If it were hiding something, it would refuse to comment, and it has refused to comment."
+      },
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-05",
+       "n": 5,
+       "text": "If the witness were lying, her story would have changed. Her story has not changed. So the witness is not lying."
+      },
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-06",
+       "n": 6,
+       "text": "If the grid were reliable, we would not have had three blackouts this summer. We did have three blackouts this summer. So the grid is not reliable."
+      },
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-07",
+       "n": 7,
+       "text": "You won't get the scholarship. You would get it if you had a 4.0, and you don't have a 4.0."
+      }
+     ]
+    },
+    {
+     "title": "§3.4 Building counterexamples",
+     "intro": "Use the counterexample method from this section.",
+     "exercises": [
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-08",
+       "n": 8,
+       "text": "Write an argument with the same form as “If the dog got out, the gate is open. The gate is open. So the dog got out.” Make your premises obviously true and your conclusion obviously false."
+      },
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-09",
+       "n": 9,
+       "text": "Show that this form is invalid: If P, then Q. If R, then Q. ∴ If P, then R."
+      },
+      {
+       "id": "ex-practice-invalid-forms-counterexamples-10",
+       "n": 10,
+       "text": "Show that this form is invalid: P or Q. P. ∴ Not Q. (Take “P or Q” to mean that at least one of the two is true.)"
+      }
+     ]
+    },
+    {
+     "title": "§3.5 Strong or weak",
+     "intro": "For each inductive argument, say whether it is strong or weak, and whether it is cogent. If you can't tell whether it is cogent, say what you would need to find out.",
+     "exercises": [
+      {
+       "id": "ex-practice-strength-cogency-01",
+       "n": 1,
+       "text": "Every piece of pure copper ever tested has conducted electricity, and there have been a great many tests. So the next piece of pure copper we test will probably conduct electricity."
+      },
+      {
+       "id": "ex-practice-strength-cogency-02",
+       "n": 2,
+       "text": "I asked three of my friends about the new dining hall, and all three hated it. So most students at this school probably hate it."
+      },
+      {
+       "id": "ex-practice-strength-cogency-03",
+       "n": 3,
+       "text": "Most mammals lay eggs. The platypus is a mammal. So the platypus probably lays eggs."
+      },
+      {
+       "id": "ex-practice-strength-cogency-04",
+       "n": 4,
+       "text": "Nearly all birds can fly. The animal in the next room is a bird. So the animal in the next room can probably fly."
+      },
+      {
+       "id": "ex-practice-strength-cogency-05",
+       "n": 5,
+       "text": "You accept the argument in the previous problem. Then you learn that the animal in the next room is a penguin. What should you now think about the conclusion? Did you reason badly before?"
+      },
+      {
+       "id": "ex-practice-strength-cogency-06",
+       "n": 6,
+       "text": "A poll of 1,000 randomly selected registered voters in the state found that 62 percent support the amendment. So a majority of the state's registered voters probably support the amendment."
+      }
+     ]
+    },
+    {
+     "title": "§3.5 Short answers",
+     "intro": "Answer the following.",
+     "exercises": [
+      {
+       "id": "ex-practice-strength-cogency-07",
+       "n": 7,
+       "text": "Rank these arguments from strongest to weakest, and explain your ranking. (a) Two of my classmates got flat tires somewhere in town this month, so there is probably broken glass on Route 3. (b) Six of my classmates got flat tires on the same block of Route 3 this morning, so there is probably broken glass on Route 3. (c) One of my classmates got a flat tire on Route 3 this morning, so there is probably broken glass on Route 3."
+      },
+      {
+       "id": "ex-practice-strength-cogency-08",
+       "n": 8,
+       "text": "True or false: If an inductive argument has true premises and a false conclusion, then it must have been weak. Explain."
+      },
+      {
+       "id": "ex-practice-strength-cogency-09",
+       "n": 9,
+       "text": "True or false: One inductive argument can be stronger than another, but one deductive argument can't be more valid than another. Explain."
+      },
+      {
+       "id": "ex-practice-strength-cogency-10",
+       "n": 10,
+       "text": "Go back to the argument about the new dining hall. Change the premise so that the argument is much stronger. Then explain why your version is stronger."
+      }
+     ]
+    },
+    {
      "title": "Exercise Set 1: Identifying Valid Forms",
      "intro": "For each argument, identify which of the four valid forms (modus ponens, modus tollens, disjunctive syllogism, hypothetical syllogism) it instantiates.",
      "exercises": [
@@ -1080,7 +1390,7 @@
     },
     {
      "title": "Exercise Set 3: Constructing Counterexamples",
-     "intro": "For each invalid form below, construct a counterexample — an instance of the form with all premises true and the conclusion false. Briefly explain why your counterexample works.",
+     "intro": "For each invalid form below, construct a counterexample: an instance of the form with all premises true and the conclusion false. Briefly explain why your counterexample works.",
      "exercises": [
       {
        "id": "ex-ch3-s03-01",
@@ -1174,12 +1484,12 @@
     },
     {
      "title": "Writing Prompt",
-     "intro": "This prompt connects to Field Exercise 3-1.",
+     "intro": "This prompt connects to another part of the book.",
      "exercises": [
       {
        "id": "ex-ch3-writing-01",
        "n": 23,
-       "text": "Take the invalid argument you found in Field Exercise 3-1. Build a counterexample: an argument with the same form but obviously true premises and an obviously false conclusion. Then write a short paragraph explaining what your counterexample reveals. What does this tell you about the original argument? Does the form alone explain why the argument fails, or is something else going on?"
+       "text": "Take the invalid argument you found in another part of the book. Build a counterexample: an argument with the same form but obviously true premises and an obviously false conclusion. Then write a short paragraph explaining what your counterexample reveals. What does this tell you about the original argument? Does the form alone explain why the argument fails, or is something else going on?"
       }
      ]
     }
