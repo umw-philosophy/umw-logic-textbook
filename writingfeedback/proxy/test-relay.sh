@@ -69,7 +69,7 @@ print('  strength:', d['strength'])
 PYIN
   rm -f "$TMP.rec"
 fi
-echo "== 9. Logic Tutor (expect 200s; reply 1 asks a question without naming Modus Ponens or giving line 3; reply 2, after three real attempts, may give the answer)"
+echo "== 9. Logic Tutor (expect 200s; reply 1 asks about what is on the page, without naming or describing Modus Ponens or giving line 3; reply 2, after three real attempts, may give the answer)"
 tutor() {
   curl -s -m 90 -o "$TMP" -X POST -H "$J" -d "$(python3 -c '
 import json, sys
