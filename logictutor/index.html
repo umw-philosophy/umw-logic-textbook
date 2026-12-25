@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logic Tutor</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --blue: #1e3a5f; --blue-mid: #2d5a8e; --blue-light: #e8eef8;
+      --green: #17633a; --green-bg: #effaf3; --red: #b91c1c; --red-bg: #fff5f5;
+      --amber: #8a5a00; --amber-bg: #fff8e5;
+      --gray-100: #f7f8fa; --gray-200: #edf0f4; --gray-300: #d1d9e0; --gray-500: #5b6b80; --gray-700: #354256;
+      --text: #172033; --shadow: 0 2px 10px rgba(0, 0, 0, .10); --radius: 8px;
+    }
+    html, body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--gray-100); color: var(--text); font-size: 15px; line-height: 1.5; }
+    header { background: var(--blue); color: white; padding: 14px 22px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header .sub { opacity: .85; font-size: .9rem; }
+    main { max-width: 900px; margin: 0 auto; padding: 18px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+    section { background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+    h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--blue); }
+    h3 { margin: 0 0 4px; font-size: .9rem; color: var(--gray-700); }
+    label { font-weight: 600; display: block; margin: 10px 0 4px; }
+    label.inline { display: flex; gap: 6px; align-items: baseline; font-weight: 400; margin: 6px 0 0; }
+    input[type=url], input[type=password], select, textarea { font: inherit; width: 100%; padding: 7px 9px; border: 1px solid #7b8a9c; border-radius: 6px; background: white; color: var(--text); }
+    select:disabled { background: var(--gray-200); color: var(--gray-700); opacity: 1; }
+    textarea { resize: vertical; }
+    button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--blue-mid); background: var(--blue-mid); color: white; cursor: pointer; margin: 10px 8px 0 0; }
+    button.secondary { background: white; color: var(--blue-mid); }
+    button[aria-disabled="true"] { opacity: .55; cursor: default; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible, .log:focus-visible, pre:focus-visible, h2:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; box-shadow: 0 0 0 2px var(--blue); }
+    a { color: var(--blue-mid); }
+    fieldset { border: 1px solid var(--gray-300); border-radius: 6px; margin: 12px 0 0; padding: 4px 12px 10px; }
+    legend { font-weight: 600; padding: 0 4px; }
+    .help { color: var(--gray-500); font-size: .9rem; margin: 6px 0; }
+    .msg { padding: 8px 12px; border-radius: 6px; margin: 10px 0 0; }
+    .msg.error { background: var(--red-bg); color: var(--red); border-left: 4px solid var(--red); }
+    .msg.warn { background: var(--amber-bg); color: #6b4600; border-left: 4px solid var(--amber); }
+    .exercise { background: var(--blue-light); border-left: 4px solid var(--blue-mid); border-radius: 6px; padding: 10px 14px; margin-top: 12px; }
+    .exercise .text { white-space: pre-wrap; tab-size: 6; overflow-wrap: anywhere; margin: 4px 0 0; }
+    .log { display: grid; gap: 12px; margin: 10px 0; grid-template-columns: minmax(0, 1fr); }
+    .turn { border-radius: 6px; padding: 10px 14px; border: 1px solid var(--gray-300); overflow-wrap: anywhere; }
+    .turn.tutor { border-left: 4px solid var(--blue); }
+    .turn.student { background: var(--gray-100); border-left: 4px solid var(--gray-500); margin-left: 24px; }
+    .turn p { margin: 6px 0; }
+    .turn ul, .turn ol { margin: 6px 0; padding-left: 24px; }
+    .turn .plain { white-space: pre-wrap; }
+    .turn pre { background: var(--gray-100); border: 1px solid var(--gray-300); border-radius: 6px; padding: 8px 10px; overflow-x: auto; margin: 8px 0; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .95em; }
+    .symbols { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+    .symbols button { margin: 0; min-width: 38px; padding: 5px 9px; background: white; color: var(--blue); border-color: #7b8a9c; }
+    @media (max-width: 600px) { main { padding: 10px; } section { padding: 12px; } .turn.student { margin-left: 10px; } }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Logic Tutor</h1>
+    <span class="sub">Chapters 1–15 · proof of concept</span>
+  </header>
+
+  <main>
+    <section aria-labelledby="s1-h">
+      <h2 id="s1-h" tabindex="-1">1. What are you working on?</h2>
+      <label for="chapter">Chapter</label>
+      <select id="chapter"></select>
+      <fieldset id="modes"><legend>What do you want to do?</legend></fieldset>
+      <div id="exercise-pick" hidden>
+        <label for="exercise">Exercise</label>
+        <select id="exercise"></select>
+      </div>
+      <p class="help" id="locked-note" hidden>These are set for this conversation. To change them, start a new conversation in step 3.</p>
+      <p class="help" id="tool-note" hidden></p>
+      <details id="connection">
+        <summary>Connection</summary>
+        <label for="class-code">Class code</label>
+        <input type="password" id="class-code" autocomplete="off" aria-describedby="code-help">
+        <p class="help" id="code-help">Your instructor gives you this. It is the same code the Argument Feedback tool uses.</p>
+        <label for="relay-url">Relay address</label>
+        <input type="url" id="relay-url">
+        <label class="inline"><input type="checkbox" id="sample-mode"> Use sample replies (no connection; for trying the page)</label>
+      </details>
+    </section>
+
+    <section aria-labelledby="s2-h">
+      <h2 id="s2-h">2. Conversation</h2>
+      <p class="help">The tutor asks questions to help you work things out. It gives an answer only after you have made several honest attempts. It can make mistakes, so check what it says against the book.</p>
+      <div id="exercise-box" class="exercise" hidden></div>
+      <div id="log" class="log" role="log" aria-label="Conversation with the tutor"></div>
+      <p id="status" class="help" role="status"></p>
+      <div id="error" role="alert"></div>
+      <form id="composer">
+        <label for="message">Your message</label>
+        <textarea id="message" rows="4" aria-describedby="message-help"></textarea>
+        <div class="symbols" role="group" aria-label="Insert a logical symbol" id="symbols"></div>
+        <p class="help" id="message-help">Enter sends. Shift+Enter starts a new line. Do not include names or other private information.</p>
+        <button type="submit" id="send">Send</button>
+        <button type="button" id="start-quiz" class="secondary" hidden>Start the quiz</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="s3-h">
+      <h2 id="s3-h">3. Save or start over</h2>
+      <p class="help">Your messages go to the relay, then to UMW’s nebulaONE gateway, which sends them to the model. Nothing is stored on the relay. The conversation is saved only in this browser. If an assignment asks you to cite AI use, save a copy.</p>
+      <button type="button" id="copy" class="secondary">Copy the conversation</button>
+      <button type="button" id="download" class="secondary">Download the conversation</button>
+      <button type="button" id="new" class="secondary">Start a new conversation</button>
+      <div id="confirm-new" class="msg warn" hidden>
+        <div>This removes the current conversation from this browser.</div>
+        <button type="button" id="new-yes">Remove it and start new</button>
+        <button type="button" id="new-no" class="secondary">Keep it</button>
+      </div>
+      <p id="save-status" role="status"></p>
+    </section>
+  </main>
+
+  <script src="tutor-index.js"></script>
+  <script src="tutor-core.js"></script>
+  <script>
+    'use strict';
+    const core = window.TutorCore, CHAPTERS = window.TutorIndex.chapters;
+    const $ = (id) => document.getElementById(id);
+    const STORE = 'logic-tutor-session-v1', CODE_STORE = 'argument-feedback-class-code';
+    const DEFAULT_RELAY = 'https://umw-argument-feedback.umw-logic.workers.dev';
+    const TIMEOUT_MS = 90000;
+
+    // ------------------------------------------------------------ state, saved in this browser only
+    const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+    const pad = (x) => String(x).padStart(2, '0');
+    function localNow() { const t = new Date(); return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()) + 'T' + pad(t.getHours()) + ':' + pad(t.getMinutes()); }
+    const fresh = (from) => ({ session: newId(), chapter: 1, mode: 'question', exerciseId: null, relayUrl: DEFAULT_RELAY, sampleMode: false, ...from, messages: [], startedAt: null, modelLabel: null, input: '' });
+    function load() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE));
+        if (s && Array.isArray(s.messages) && core.chapterOf(s.chapter) && core.MODES.some((m) => m.id === s.mode)) {
+          // The book can change after a conversation is saved.
+          if (s.mode === 'exercise' && !core.findExercise(s.chapter, s.exerciseId)) return fresh({ chapter: s.chapter, relayUrl: s.relayUrl, sampleMode: s.sampleMode });
+          return s;
+        }
+      } catch (e) { /* storage unavailable or empty */ }
+      return fresh();
+    }
+    let state = load(), busy = false;
+    function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } }
+    function classCode() { try { return localStorage.getItem(CODE_STORE) || ''; } catch (e) { return $('class-code').value.trim(); } }
+
+    // A link can open a chapter or an exercise: ?chapter=9 or ?exercise=ex-ch9-s01-02
+    function readLink() {
+      const q = new URLSearchParams(location.search);
+      const id = q.get('exercise');
+      const c = id ? CHAPTERS.find((x) => core.findExercise(x.n, id)) : core.chapterOf(Number(q.get('chapter')));
+      if (!c || state.messages.length) return;
+      state.chapter = c.n;
+      state.mode = id ? 'exercise' : 'question';
+      state.exerciseId = id || null;
+    }
+
+    function el(tag, attrs, ...kids) {
+      const e = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs || {})) {
+        if (k === 'class') e.className = v;
+        else if (k === 'text') e.textContent = v;
+        else if (v === true) e.setAttribute(k, '');
+        else if (v !== false && v != null) e.setAttribute(k, v);
+      }
+      for (const kid of kids.flat()) if (kid != null && kid !== false) e.append(kid);
+      return e;
+    }
+
+    // ------------------------------------------------------------ step 1
+    $('chapter').append(...CHAPTERS.map((c) => el('option', { value: c.n, text: 'Chapter ' + c.n + ': ' + c.title })));
+    $('modes').append(...core.MODES.map((m) => el('label', { class: 'inline' }, el('input', { type: 'radio', name: 'mode', value: m.id }), m.label)));
+
+    function fillExercises() {
+      const c = core.chapterOf(state.chapter);
+      $('exercise').replaceChildren(...c.sets.map((s) => el('optgroup', { label: s.title }, s.exercises.map((e) => {
+        const t = e.text.replace(/\s+/g, ' ');
+        return el('option', { value: e.id, text: 'Number ' + e.n + ': ' + t.slice(0, 80) + (t.length > 80 ? '…' : '') });
+      }))));
+      if (state.mode === 'exercise') {
+        if (!core.findExercise(state.chapter, state.exerciseId)) state.exerciseId = c.sets[0].exercises[0].id;
+        $('exercise').value = state.exerciseId;
+      }
+    }
+
+    function renderSetup() {
+      const locked = state.messages.length > 0 || busy;
+      $('chapter').value = state.chapter;
+      for (const r of document.querySelectorAll('input[name=mode]')) { r.checked = r.value === state.mode; r.disabled = locked; }
+      fillExercises();
+      $('chapter').disabled = locked;
+      $('exercise').disabled = locked;
+      $('exercise-pick').hidden = state.mode !== 'exercise';
+      $('locked-note').hidden = !locked;
+      const tool = core.toolFor(state.chapter);
+      $('tool-note').hidden = !tool;
+      if (tool) $('tool-note').replaceChildren('To check your work in this chapter exactly, use the ', el('a', { href: tool.path, target: '_blank', rel: 'noopener', text: tool.name + ' (opens in a new tab)' }), '.');
+      const found = state.mode === 'exercise' ? core.findExercise(state.chapter, state.exerciseId) : null;
+      $('exercise-box').hidden = !found;
+      if (found) $('exercise-box').replaceChildren(...[
+        el('h3', { text: found.set.title + ', number ' + found.exercise.n }),
+        found.set.intro ? el('p', { class: 'text', text: found.set.intro }) : null,
+        el('p', { class: 'text', text: found.exercise.text }),
+      ].filter(Boolean));
+      $('message').placeholder = core.MODES.find((m) => m.id === state.mode).placeholder;
+      $('start-quiz').hidden = !(state.mode === 'quiz' && !state.messages.length);
+    }
+    $('chapter').addEventListener('change', (e) => { state.chapter = Number(e.target.value); save(); renderSetup(); });
+    $('modes').addEventListener('change', (e) => { state.mode = e.target.value; save(); renderSetup(); });
+    $('exercise').addEventListener('change', (e) => { state.exerciseId = e.target.value; save(); renderSetup(); });
+    $('class-code').addEventListener('change', (e) => { try { localStorage.setItem(CODE_STORE, e.target.value.trim()); } catch (err) { /* storage unavailable */ } });
+    $('relay-url').addEventListener('change', (e) => { state.relayUrl = e.target.value.trim() || DEFAULT_RELAY; e.target.value = state.relayUrl; save(); });
+    $('sample-mode').addEventListener('change', (e) => { state.sampleMode = e.target.checked; save(); });
+
+    // ------------------------------------------------------------ step 2: the conversation
+    const inline = (parts) => parts.map((p) => (p.style ? el(p.style, { text: p.text }) : p.text));
+    function renderBlocks(text) {
+      return core.parseReply(text).map((b) => {
+        if (b.type === 'pre') return el('pre', { tabindex: '0', role: 'group', 'aria-label': 'Worked lines' }, el('code', { text: b.text }));
+        if (b.type === 'p') return el('p', {}, b.lines.map((l, i) => [i ? el('br') : null, ...inline(l)]).flat());
+        return el(b.type, { start: b.type === 'ol' && b.start !== 1 ? b.start : null }, b.items.map((it) => el('li', {}, inline(it))));
+      });
+    }
+    const renderTurn = (m) => el('div', { class: 'turn ' + (m.role === 'user' ? 'student' : 'tutor') },
+      el('h3', { text: m.role === 'user' ? 'You' : 'Tutor' }), m.role === 'user' ? el('p', { class: 'plain', text: m.content }) : renderBlocks(m.content));
+    function renderLog() { $('log').replaceChildren(...state.messages.map(renderTurn)); }
+    function showError(text) { $('error').replaceChildren(...(text ? [el('div', { class: 'msg error', text })] : [])); }
+    function setBusy(b) {
+      busy = b;
+      $('send').setAttribute('aria-disabled', b); $('start-quiz').setAttribute('aria-disabled', b); $('new').setAttribute('aria-disabled', b);
+      $('message').readOnly = b;
+      $('status').textContent = b ? 'The tutor is thinking…' : '';
+    }
+
+    function sampleReply(messages) {
+      const n = messages.filter((m) => m.role === 'user').length;
+      const text = ['This is a sample reply, not the tutor. The real tutor would ask about **your** message here. What have you tried so far?',
+        'Sample reply. A proof or a truth table would appear like this:\n\n```\n1. P ⊃ Q\n2. P        / Q\n3. Q        1,2 MP\n```\n\nWhich rule justifies line 3?',
+        'Sample reply. After several honest attempts, the real tutor can give the answer and explain it.'][Math.min(n, 3) - 1];
+      return { ok: true, reply: text, label: 'sample replies (no model)' };
+    }
+    async function askTutor(messages) {
+      if (state.sampleMode) return sampleReply(messages);
+      if (!classCode()) { $('connection').open = true; $('class-code').focus(); return { ok: false, error: 'Enter your class code under Connection first.' }; }
+      const url = (state.relayUrl || DEFAULT_RELAY).replace(/\/+$/, '') + '/v1/tutor';
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), TIMEOUT_MS);
+      let r, j = {};
+      try {
+        r = await fetch(url, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ classCode: classCode(), session: state.session, conversation: { chapter: state.chapter, mode: state.mode, exerciseId: state.exerciseId, messages } }) });
+        j = await r.json().catch(() => ({}));
+      } catch (e) {
+        return { ok: false, error: stop.signal.aborted ? 'The tutor took too long to answer. Your message is still in the box; try again.' : 'Could not reach the relay. Check your internet connection and the address under Connection.' };
+      } finally { clearTimeout(timer); }
+      if (r.ok) {
+        if (j.stop_reason === 'refusal' || !(j.reply || '').trim()) return { ok: false, error: 'The tutor did not give a reply to that message. Try putting it another way.' };
+        return { ok: true, reply: j.reply.trim() + (j.stop_reason === 'max_tokens' ? '\n\n(This reply was cut off. Ask the tutor to continue.)' : ''), label: core.modelLabel(j.model) };
+      }
+      if (r.status === 403 && j.error === 'bad_class_code') $('connection').open = true;
+      return { ok: false, error: r.status === 403 ? (j.error === 'bad_class_code' ? 'The class code was not accepted. Check it under Connection.' : 'This page is not allowed to use the relay.')
+        : r.status === 404 ? 'The relay does not have the tutor yet. It needs to be deployed again.'
+        : r.status === 413 ? 'This conversation has reached its length limit. Save it if you need it, then start a new one.'
+        : r.status === 429 ? 'Too many messages at once. Wait a minute and try again.'
+        : r.status === 400 ? (j.errors || []).join(' ') || 'The relay could not use the message.'
+        : r.status === 502 ? 'The model service did not answer. Try again in a moment.'
+        : 'The relay answered with an error (' + r.status + ').' };
+    }
+
+    async function send(text) {
+      if (busy) return;
+      const content = text.trim();
+      const messages = [...state.messages.map(({ role, content: c }) => ({ role, content: c })), { role: 'user', content }];
+      const v = core.validateConversation({ ...state, messages });
+      if (!v.ok) { showError(content ? v.errors.join(' ') : 'Write a message first.'); $('message').focus(); return; }
+      showError(''); saved('');
+      const pending = renderTurn({ role: 'user', content });
+      $('log').append(pending);
+      setBusy(true); renderSetup();
+      pending.scrollIntoView({ block: 'nearest' });
+      const res = await askTutor(messages);
+      setBusy(false);
+      if (!res.ok) { pending.remove(); showError(res.error); renderSetup(); return; }   // the message is still in the box
+      state.startedAt = state.startedAt || localNow();
+      state.messages.push({ role: 'user', content }, { role: 'assistant', content: res.reply });
+      state.modelLabel = res.label;
+      state.input = '';
+      $('message').value = '';
+      save(); renderSetup();
+      const turn = renderTurn({ role: 'assistant', content: res.reply });
+      $('log').append(turn);
+      turn.scrollIntoView({ block: 'nearest' });
+      $('message').focus({ preventScroll: true });
+    }
+    $('composer').addEventListener('submit', (e) => { e.preventDefault(); send($('message').value); });
+    $('start-quiz').addEventListener('click', () => send(core.QUIZ_START));
+    $('message').addEventListener('input', (e) => { state.input = e.target.value; save(); });
+    $('message').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send($('message').value); } });
+
+    const SYMBOLS = [['~', 'tilde, negation'], ['·', 'dot, conjunction'], ['∨', 'wedge, disjunction'], ['⊃', 'horseshoe, conditional'], ['≡', 'triple bar, biconditional'], ['∴', 'therefore']];
+    $('symbols').append(...SYMBOLS.map(([s, name]) => {
+      const b = el('button', { type: 'button', 'aria-label': name, title: name, text: s });
+      b.addEventListener('click', () => { const t = $('message'); if (t.readOnly) return; t.setRangeText(s, t.selectionStart, t.selectionEnd, 'end'); t.focus(); state.input = t.value; save(); });
+      return b;
+    }));
+
+    // ------------------------------------------------------------ step 3
+    const saved = (t) => { $('save-status').textContent = t; };
+    const nothingYet = () => { if (state.messages.length) return false; saved('There is no conversation yet.'); return true; };
+    $('copy').addEventListener('click', async () => {
+      if (nothingYet()) return;
+      try { await navigator.clipboard.writeText(core.formatTranscript(state)); saved('Copied.'); }
+      catch (e) { saved('The browser did not allow copying. Use Download instead.'); }
+    });
+    $('download').addEventListener('click', () => {
+      if (nothingYet()) return;
+      const a = el('a', { href: URL.createObjectURL(new Blob([core.formatTranscript(state)], { type: 'text/plain;charset=utf-8' })), download: 'logic-tutor-ch' + state.chapter + '-' + (state.startedAt || localNow()).slice(0, 10) + '.txt' });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      saved('Downloaded.');
+    });
+    function startNew() {
+      state = fresh({ chapter: state.chapter, mode: state.mode, exerciseId: state.exerciseId, relayUrl: state.relayUrl, sampleMode: state.sampleMode });
+      save(); $('confirm-new').hidden = true; $('message').value = ''; showError(''); renderLog(); renderSetup();
+      saved('Ready for a new conversation.');
+      $('s1-h').focus();
+    }
+    $('new').addEventListener('click', () => { if (busy) return; if (!state.messages.length) { startNew(); return; } $('confirm-new').hidden = false; $('new-yes').focus(); });
+    $('new-yes').addEventListener('click', () => { if (!busy) startNew(); });
+    $('new-no').addEventListener('click', () => { $('confirm-new').hidden = true; $('new').focus(); });
+
+    readLink();
+    $('class-code').value = classCode();
+    $('connection').open = !classCode() && !state.sampleMode;
+    $('relay-url').value = state.relayUrl || DEFAULT_RELAY;
+    $('sample-mode').checked = !!state.sampleMode;
+    $('message').value = state.input || '';
+    renderSetup(); renderLog();
+  </script>
+</body>
+
+</html>

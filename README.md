@@ -34,6 +34,8 @@ The proof checker link points to the accessible build (`proofchecker/Accessiblev
 - **`truthtablechecker/`**: The truth table checker.
 - **`vennchecker/`**: The Venn diagram checker.
 - **`reconstructioneditor/`**: The argument reconstruction editor.
+- **`writingfeedback/`**: Argument Feedback, a proof of concept for the planned writing chapter. `writingfeedback/proxy/` is the relay to nebulaONE that it shares with the Logic Tutor.
+- **`logictutor/`**: The Logic Tutor, a proof of concept: a Socratic chat tutor for Chapters 1–15. See `logictutor/README.md`.
 - **`canvas/`**: Canvas course modules and quiz banks, exported as Common Cartridge (`.imscc`) bundles for adopters, plus the scripts that build them.
 - **`examples/`**: A modular, swappable example library (politically current arguments, fallacy specimens, etc.). It is versioned so adopters can pin to a stable example set.
 - **`docs/`**: Project documentation, including `PROJECT_PLAN.md` (the comprehensive plan) and `DECISIONS.md` (the chronological decision log).

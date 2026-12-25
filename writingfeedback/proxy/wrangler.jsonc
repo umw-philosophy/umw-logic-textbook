@@ -12,7 +12,10 @@
   // Per-IP limit. Cloudflare allows only 10- or 60-second windows here;
   // a per-day cap on feedback rounds will need storage and comes later.
   "ratelimits": [
-    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    // The Logic Tutor's limit per address. A whole class can share one address on campus wifi;
+    // each conversation is also held to RATE_LIMITER's 10 per minute.
+    { "name": "TUTOR_RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 150, "period": 60 } }
   ],
   // No request logging.
   "observability": { "enabled": false }

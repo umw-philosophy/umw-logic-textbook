@@ -1,12 +1,16 @@
-# Argument Feedback relay
+# Relay for Argument Feedback and the Logic Tutor
 
-A Cloudflare Worker that holds the nebulaONE key and forwards only the Argument Feedback app's own requests to the gateway. See `docs/WRITING_FEEDBACK_APP_PLAN.md`, "The relay." It stores nothing and logs no request bodies.
+A Cloudflare Worker that holds the nebulaONE key and forwards only the two apps' own requests to the gateway. See `docs/WRITING_FEEDBACK_APP_PLAN.md`, "The relay." It stores nothing and logs no request bodies.
 
 ## What it accepts
 
-`POST /v1/feedback` with JSON `{classCode, task, ...}`. Today the only working task is `ping`, a one-word test call. `reconstruct`, `diagnose`, and `followup` return 501 until `feedback-prompts.js` exists. Any other task is refused. `GET /` is a health check.
+`POST /v1/feedback` with JSON `{classCode, task, ...}`. The tasks are `ping` (a one-word test call), `reconstruct`, `diagnose`, and `followup`. Any other task is refused.
 
-Limits: allowed browser origins only (`ALLOWED_ORIGINS`), a valid class code, 10 requests per minute per IP, 60 KB per request.
+`POST /v1/tutor` with JSON `{classCode, session, conversation}` for the Logic Tutor (`logictutor/`). `conversation` is `{chapter, mode, exerciseId, messages}`; the relay adds the instructions, the chapter's text, and the exercise's solution. `session` is a random ID for one conversation, used only for the rate limit.
+
+`GET /` is a health check.
+
+Limits: allowed browser origins only (`ALLOWED_ORIGINS`), a valid class code, 60 KB per request. `/v1/feedback` takes 10 requests per minute per IP. `/v1/tutor` takes 10 per minute per conversation and 150 per minute per IP, because a class on campus wifi can share one IP.
 
 ## Deploy (from your own Terminal)
 
@@ -21,6 +25,8 @@ npx wrangler secret put GATEWAY_URL    # paste the gateway's /anthropic/v1/messa
 npx wrangler secret put CLASS_CODES    # e.g. a test code; later one per section, comma-separated
 bash test-relay.sh https://umw-argument-feedback.<subdomain>.workers.dev
 ```
+
+After a change to the relay, to `feedback-prompts.js`, or to `logictutor/tutor-core.js`, `tutor-prompts.js`, `tutor-index.js`, or `tutor-book.js`, run `npx wrangler deploy` again. The secrets stay in place.
 
 Each `secret put` redeploys the Worker, so no second `deploy` is needed. Rotate class codes by running `secret put CLASS_CODES` again.
 
